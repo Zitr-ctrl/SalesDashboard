@@ -40,7 +40,148 @@
       "height": 720.0,
       "name": "ReportSectionExecutiveOverview",
       "ordinal": 0,
-      "visualContainers": [],
+      "visualContainers": [
+        {
+          "config": "{\"name\": \"83df354b2bfe5adfa94e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 100, \"width\": 1280, \"height\": 54, \"tabOrder\": 100}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"RETAIL SALES PERFORMANCE ANALYSIS  |  Executive Overview\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"14pt\", \"color\": \"#ffffff\"}}]}, {\"textRuns\": [{\"value\": \"Rendimiento comercial global, evolucion mensual, regiones, categorias y segmentos (2014-2017)\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9pt\", \"color\": \"#cbd5e1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 54.0,
+          "width": 1280.0,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 100.0,
+          "tabOrder": 100
+        },
+        {
+          "config": "{\"name\": \"1c6289c4da455c4da164\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 62, \"z\": 200, \"width\": 180, \"height\": 48, \"tabOrder\": 200}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimDate.Year\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"DimDate\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"Year\"}, \"Name\": \"DimDate.Year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 180.0,
+          "x": 16.0,
+          "y": 62.0,
+          "z": 200.0,
+          "tabOrder": 200
+        },
+        {
+          "config": "{\"name\": \"47c0c1f8f064581c89ab\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 206, \"y\": 62, \"z\": 300, \"width\": 200, \"height\": 48, \"tabOrder\": 300}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimGeography.Region\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"g\", \"Entity\": \"DimGeography\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"Region\"}, \"Name\": \"DimGeography.Region\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 200.0,
+          "x": 206.0,
+          "y": 62.0,
+          "z": 300.0,
+          "tabOrder": 300
+        },
+        {
+          "config": "{\"name\": \"90245f74a5595ca2a375\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 416, \"y\": 62, \"z\": 400, \"width\": 220, \"height\": 48, \"tabOrder\": 400}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimProduct.Category\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Category\"}, \"Name\": \"DimProduct.Category\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 220.0,
+          "x": 416.0,
+          "y": 62.0,
+          "z": 400.0,
+          "tabOrder": 400
+        },
+        {
+          "config": "{\"name\": \"65301d0cc03b547b8bcb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 62, \"z\": 500, \"width\": 200, \"height\": 48, \"tabOrder\": 500}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimCustomer.Segment\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimCustomer\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Segment\"}, \"Name\": \"DimCustomer.Segment\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 200.0,
+          "x": 646.0,
+          "y": 62.0,
+          "z": 500.0,
+          "tabOrder": 500
+        },
+        {
+          "config": "{\"name\": \"56e61f4bef3850a5aa5c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 118, \"z\": 600, \"width\": 240, \"height\": 86, \"tabOrder\": 600}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Sales\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 240.0,
+          "x": 16.0,
+          "y": 118.0,
+          "z": 600.0,
+          "tabOrder": 600
+        },
+        {
+          "config": "{\"name\": \"48cface2dc395404829c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 268, \"y\": 118, \"z\": 700, \"width\": 240, \"height\": 86, \"tabOrder\": 700}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 240.0,
+          "x": 268.0,
+          "y": 118.0,
+          "z": 700.0,
+          "tabOrder": 700
+        },
+        {
+          "config": "{\"name\": \"edd7dd8c1f1b578ebf6d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 118, \"z\": 800, \"width\": 240, \"height\": 86, \"tabOrder\": 800}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Profit Margin\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 240.0,
+          "x": 520.0,
+          "y": 118.0,
+          "z": 800.0,
+          "tabOrder": 800
+        },
+        {
+          "config": "{\"name\": \"da6191f255745295bfc2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 772, \"y\": 118, \"z\": 900, \"width\": 240, \"height\": 86, \"tabOrder\": 900}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Orders\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Orders\"}, \"Name\": \"_Measures.Total Orders\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 240.0,
+          "x": 772.0,
+          "y": 118.0,
+          "z": 900.0,
+          "tabOrder": 900
+        },
+        {
+          "config": "{\"name\": \"036a93f80e7a54d18b8f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1024, \"y\": 118, \"z\": 1000, \"width\": 240, \"height\": 86, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Customers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Customers\"}, \"Name\": \"_Measures.Total Customers\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 240.0,
+          "x": 1024.0,
+          "y": 118.0,
+          "z": 1000.0,
+          "tabOrder": 1000
+        },
+        {
+          "config": "{\"name\": \"f5b77e07d6855fe59180\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 214, \"z\": 1100, \"width\": 780, \"height\": 244, \"tabOrder\": 1100}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.Year Month\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Total Sales\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Total Profit\"}, {\"queryRef\": \"_Measures.Monthly Sales Growth\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"Year Month\"}, \"Name\": \"DimDate.Year Month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Monthly Sales Growth\"}, \"Name\": \"_Measures.Monthly Sales Growth\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"Year Month\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Evolucion Mensual de Ventas y Estacionalidad'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 244.0,
+          "width": 780.0,
+          "x": 16.0,
+          "y": 214.0,
+          "z": 1100.0,
+          "tabOrder": 1100
+        },
+        {
+          "config": "{\"name\": \"e5f695d060eb54589efe\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 808, \"y\": 214, \"z\": 1200, \"width\": 456, \"height\": 244, \"tabOrder\": 1200}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimGeography.Region\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Total Sales\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Total Profit\"}, {\"queryRef\": \"_Measures.Profit Margin\"}, {\"queryRef\": \"_Measures.Average Discount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"g\", \"Entity\": \"DimGeography\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"Region\"}, \"Name\": \"DimGeography.Region\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas por Region'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 244.0,
+          "width": 456.0,
+          "x": 808.0,
+          "y": 214.0,
+          "z": 1200.0,
+          "tabOrder": 1200
+        },
+        {
+          "config": "{\"name\": \"47e5dfde18545f248e3c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 468, \"z\": 1300, \"width\": 690, \"height\": 238, \"tabOrder\": 1300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimProduct.Category\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Sales by Category\"}, {\"queryRef\": \"_Measures.Profit by Category\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Profit Margin\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Category\"}, \"Name\": \"DimProduct.Category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sales by Category\"}, \"Name\": \"_Measures.Sales by Category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit by Category\"}, \"Name\": \"_Measures.Profit by Category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sales by Category\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas y Ganancias por Categoria'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 238.0,
+          "width": 690.0,
+          "x": 16.0,
+          "y": 468.0,
+          "z": 1300.0,
+          "tabOrder": 1300
+        },
+        {
+          "config": "{\"name\": \"c87270ba912155a0894a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 718, \"y\": 468, \"z\": 1400, \"width\": 546, \"height\": 238, \"tabOrder\": 1400}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimCustomer.Segment\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Sales by Segment\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Profit Margin\"}, {\"queryRef\": \"_Measures.Average Order Value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimCustomer\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Segment\"}, \"Name\": \"DimCustomer.Segment\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sales by Segment\"}, \"Name\": \"_Measures.Sales by Segment\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Order Value\"}, \"Name\": \"_Measures.Average Order Value\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Distribucion de Ventas por Segmento'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 238.0,
+          "width": 546.0,
+          "x": 718.0,
+          "y": 468.0,
+          "z": 1400.0,
+          "tabOrder": 1400
+        }
+      ],
       "width": 1280.0
     },
     {
@@ -51,7 +192,108 @@
       "height": 720.0,
       "name": "ReportSectionProductPerformance",
       "ordinal": 1,
-      "visualContainers": [],
+      "visualContainers": [
+        {
+          "config": "{\"name\": \"20927fe5470055b984d7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 100, \"width\": 1280, \"height\": 54, \"tabOrder\": 100}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"PRODUCT PERFORMANCE  |  Rentabilidad, Perdidas y Descuentos\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"14pt\", \"color\": \"#ffffff\"}}]}, {\"textRuns\": [{\"value\": \"Top 10 productos por ventas y ganancias, productos deficitarios y dispersion Descuento vs. Margen\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9pt\", \"color\": \"#cbd5e1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 54.0,
+          "width": 1280.0,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 100.0,
+          "tabOrder": 100
+        },
+        {
+          "config": "{\"name\": \"97c7f198f9695d4d9453\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 62, \"z\": 200, \"width\": 180, \"height\": 48, \"tabOrder\": 200}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimDate.Year\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"DimDate\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"Year\"}, \"Name\": \"DimDate.Year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 180.0,
+          "x": 16.0,
+          "y": 62.0,
+          "z": 200.0,
+          "tabOrder": 200
+        },
+        {
+          "config": "{\"name\": \"09e43b81656853d2a63a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 206, \"y\": 62, \"z\": 300, \"width\": 220, \"height\": 48, \"tabOrder\": 300}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimProduct.Category\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Category\"}, \"Name\": \"DimProduct.Category\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 220.0,
+          "x": 206.0,
+          "y": 62.0,
+          "z": 300.0,
+          "tabOrder": 300
+        },
+        {
+          "config": "{\"name\": \"17d3b762484c559fbdf0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 436, \"y\": 62, \"z\": 400, \"width\": 230, \"height\": 48, \"tabOrder\": 400}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimProduct.Sub-Category\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Sub-Category\"}, \"Name\": \"DimProduct.Sub-Category\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 230.0,
+          "x": 436.0,
+          "y": 62.0,
+          "z": 400.0,
+          "tabOrder": 400
+        },
+        {
+          "config": "{\"name\": \"542df2a2f6175a738bb9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 676, \"y\": 62, \"z\": 500, \"width\": 200, \"height\": 48, \"tabOrder\": 500}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimGeography.Region\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"g\", \"Entity\": \"DimGeography\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"Region\"}, \"Name\": \"DimGeography.Region\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 200.0,
+          "x": 676.0,
+          "y": 62.0,
+          "z": 500.0,
+          "tabOrder": 500
+        },
+        {
+          "config": "{\"name\": \"82668645acb45624a77a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 118, \"z\": 600, \"width\": 408, \"height\": 292, \"tabOrder\": 600}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimProduct.Product Name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Top 10 Products Sales\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Total Profit\"}, {\"queryRef\": \"_Measures.Profit Margin\"}, {\"queryRef\": \"_Measures.Average Discount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Product Name\"}, \"Name\": \"DimProduct.Product Name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Top 10 Products Sales\"}, \"Name\": \"_Measures.Top 10 Products Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Top 10 Products Sales\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top 10 Productos por Ventas'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 292.0,
+          "width": 408.0,
+          "x": 16.0,
+          "y": 118.0,
+          "z": 600.0,
+          "tabOrder": 600
+        },
+        {
+          "config": "{\"name\": \"91ea12e80f755966949e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 436, \"y\": 118, \"z\": 700, \"width\": 408, \"height\": 292, \"tabOrder\": 700}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimProduct.Product Name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Top 10 Products Profit\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Total Sales\"}, {\"queryRef\": \"_Measures.Profit Margin\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Product Name\"}, \"Name\": \"DimProduct.Product Name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Top 10 Products Profit\"}, \"Name\": \"_Measures.Top 10 Products Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Top 10 Products Profit\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top 10 Productos por Ganancias'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 292.0,
+          "width": 408.0,
+          "x": 436.0,
+          "y": 118.0,
+          "z": 700.0,
+          "tabOrder": 700
+        },
+        {
+          "config": "{\"name\": \"c9d07bbfff06565891b8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 118, \"z\": 800, \"width\": 408, \"height\": 292, \"tabOrder\": 800}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimProduct.Product Name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Top 10 Loss Products\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Total Sales\"}, {\"queryRef\": \"_Measures.Average Discount\"}, {\"queryRef\": \"_Measures.Profit Margin\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Product Name\"}, \"Name\": \"DimProduct.Product Name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Top 10 Loss Products\"}, \"Name\": \"_Measures.Top 10 Loss Products\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Top 10 Loss Products\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top 10 Productos con Perdidas'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 292.0,
+          "width": 408.0,
+          "x": 856.0,
+          "y": 118.0,
+          "z": 800.0,
+          "tabOrder": 800
+        },
+        {
+          "config": "{\"name\": \"c9f351cd6af45fcb862f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 420, \"z\": 900, \"width\": 616, \"height\": 286, \"tabOrder\": 900}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"DimProduct.Category\", \"active\": true}, {\"queryRef\": \"DimProduct.Sub-Category\", \"active\": true}], \"Values\": [{\"queryRef\": \"_Measures.Total Sales\"}, {\"queryRef\": \"_Measures.Total Profit\"}, {\"queryRef\": \"_Measures.Profit Margin\"}, {\"queryRef\": \"_Measures.Average Discount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Category\"}, \"Name\": \"DimProduct.Category\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Sub-Category\"}, \"Name\": \"DimProduct.Sub-Category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas y Rentabilidad por Categoria y Subcategoria'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 286.0,
+          "width": 616.0,
+          "x": 16.0,
+          "y": 420.0,
+          "z": 900.0,
+          "tabOrder": 900
+        },
+        {
+          "config": "{\"name\": \"415f97d391a753d684e7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 644, \"y\": 420, \"z\": 1000, \"width\": 620, \"height\": 286, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimProduct.Sub-Category\", \"active\": true}], \"Series\": [{\"queryRef\": \"DimProduct.Category\", \"active\": true}], \"X\": [{\"queryRef\": \"_Measures.Average Discount\"}], \"Y\": [{\"queryRef\": \"_Measures.Profit Margin\"}], \"Size\": [{\"queryRef\": \"_Measures.Total Sales\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Total Profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Sub-Category\"}, \"Name\": \"DimProduct.Sub-Category\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Category\"}, \"Name\": \"DimProduct.Category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Relacion Descuentos vs. Rentabilidad y Ventas (por Subcategoria)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 286.0,
+          "width": 620.0,
+          "x": 644.0,
+          "y": 420.0,
+          "z": 1000.0,
+          "tabOrder": 1000
+        }
+      ],
       "width": 1280.0
     },
     {
@@ -62,7 +304,98 @@
       "height": 720.0,
       "name": "ReportSectionCustomerRegional",
       "ordinal": 2,
-      "visualContainers": [],
+      "visualContainers": [
+        {
+          "config": "{\"name\": \"747d2861d8af5708bb11\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 100, \"width\": 1280, \"height\": 54, \"tabOrder\": 100}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"CUSTOMER & REGIONAL ANALYSIS  |  Clientes, Segmentos y Territorios\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"14pt\", \"color\": \"#ffffff\"}}]}, {\"textRuns\": [{\"value\": \"Distribucion geografica, ganancias regionales, pedidos por segmento y Top 10 clientes\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9pt\", \"color\": \"#cbd5e1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 54.0,
+          "width": 1280.0,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 100.0,
+          "tabOrder": 100
+        },
+        {
+          "config": "{\"name\": \"5d8fb6a6efa4599e8382\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 62, \"z\": 200, \"width\": 180, \"height\": 48, \"tabOrder\": 200}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimDate.Year\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"DimDate\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"Year\"}, \"Name\": \"DimDate.Year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 180.0,
+          "x": 16.0,
+          "y": 62.0,
+          "z": 200.0,
+          "tabOrder": 200
+        },
+        {
+          "config": "{\"name\": \"a6ffddafee2455adb1b6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 206, \"y\": 62, \"z\": 300, \"width\": 200, \"height\": 48, \"tabOrder\": 300}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimGeography.Region\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"g\", \"Entity\": \"DimGeography\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"Region\"}, \"Name\": \"DimGeography.Region\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 200.0,
+          "x": 206.0,
+          "y": 62.0,
+          "z": 300.0,
+          "tabOrder": 300
+        },
+        {
+          "config": "{\"name\": \"410521f41f4354a7a08a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 416, \"y\": 62, \"z\": 400, \"width\": 220, \"height\": 48, \"tabOrder\": 400}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimCustomer.Segment\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimCustomer\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Segment\"}, \"Name\": \"DimCustomer.Segment\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 220.0,
+          "x": 416.0,
+          "y": 62.0,
+          "z": 400.0,
+          "tabOrder": 400
+        },
+        {
+          "config": "{\"name\": \"f3f5cf4580d4537a91a8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 118, \"z\": 500, \"width\": 456, \"height\": 278, \"tabOrder\": 500}}], \"singleVisual\": {\"visualType\": \"map\", \"projections\": {\"Category\": [{\"queryRef\": \"DimGeography.State\", \"active\": true}], \"Series\": [{\"queryRef\": \"DimGeography.Region\", \"active\": true}], \"Size\": [{\"queryRef\": \"_Measures.Total Sales\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Total Profit\"}, {\"queryRef\": \"_Measures.Profit Margin\"}, {\"queryRef\": \"_Measures.Average Discount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"g\", \"Entity\": \"DimGeography\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"State\"}, \"Name\": \"DimGeography.State\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"Region\"}, \"Name\": \"DimGeography.Region\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Distribucion Geografica de Ventas por Estado'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 278.0,
+          "width": 456.0,
+          "x": 16.0,
+          "y": 118.0,
+          "z": 500.0,
+          "tabOrder": 500
+        },
+        {
+          "config": "{\"name\": \"a614d682d0385fe18699\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 484, \"y\": 118, \"z\": 600, \"width\": 376, \"height\": 278, \"tabOrder\": 600}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimGeography.Region\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Total Profit\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Total Sales\"}, {\"queryRef\": \"_Measures.Profit Margin\"}, {\"queryRef\": \"_Measures.Average Discount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"g\", \"Entity\": \"DimGeography\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"Region\"}, \"Name\": \"DimGeography.Region\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ganancias por Region'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 278.0,
+          "width": 376.0,
+          "x": 484.0,
+          "y": 118.0,
+          "z": 600.0,
+          "tabOrder": 600
+        },
+        {
+          "config": "{\"name\": \"bf154585ab405b6e9ce8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 872, \"y\": 118, \"z\": 700, \"width\": 392, \"height\": 278, \"tabOrder\": 700}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimCustomer.Segment\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Total Orders\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Sales by Segment\"}, {\"queryRef\": \"_Measures.Profit Margin\"}, {\"queryRef\": \"_Measures.Average Order Value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimCustomer\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Segment\"}, \"Name\": \"DimCustomer.Segment\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Orders\"}, \"Name\": \"_Measures.Total Orders\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sales by Segment\"}, \"Name\": \"_Measures.Sales by Segment\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Order Value\"}, \"Name\": \"_Measures.Average Order Value\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Orders\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pedidos por Segmento'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 278.0,
+          "width": 392.0,
+          "x": 872.0,
+          "y": 118.0,
+          "z": 700.0,
+          "tabOrder": 700
+        },
+        {
+          "config": "{\"name\": \"990b3021bc4150a19110\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 406, \"z\": 800, \"width\": 700, \"height\": 300, \"tabOrder\": 800}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Customer Ranking\"}, {\"queryRef\": \"DimCustomer.Customer Name\"}, {\"queryRef\": \"DimCustomer.Segment\"}, {\"queryRef\": \"_Measures.Total Orders\"}, {\"queryRef\": \"_Measures.Top 10 Customers Sales\"}, {\"queryRef\": \"_Measures.Total Profit\"}, {\"queryRef\": \"_Measures.Profit Margin\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"c\", \"Entity\": \"DimCustomer\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Customer Ranking\"}, \"Name\": \"_Measures.Customer Ranking\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Customer Name\"}, \"Name\": \"DimCustomer.Customer Name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Segment\"}, \"Name\": \"DimCustomer.Segment\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Orders\"}, \"Name\": \"_Measures.Total Orders\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Top 10 Customers Sales\"}, \"Name\": \"_Measures.Top 10 Customers Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Top 10 Customers Sales\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top 10 Clientes por Ventas (con Rentabilidad)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 300.0,
+          "width": 700.0,
+          "x": 16.0,
+          "y": 406.0,
+          "z": 800.0,
+          "tabOrder": 800
+        },
+        {
+          "config": "{\"name\": \"fc4e17ca72ac536fa69a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 728, \"y\": 406, \"z\": 900, \"width\": 536, \"height\": 300, \"tabOrder\": 900}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"DimGeography.State\", \"active\": true}, {\"queryRef\": \"DimGeography.City\", \"active\": true}], \"Values\": [{\"queryRef\": \"_Measures.Total Sales\"}, {\"queryRef\": \"_Measures.Total Profit\"}, {\"queryRef\": \"_Measures.Profit Margin\"}, {\"queryRef\": \"_Measures.Average Discount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"g\", \"Entity\": \"DimGeography\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"State\"}, \"Name\": \"DimGeography.State\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"City\"}, \"Name\": \"DimGeography.City\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas y Ganancias por Estado y Ciudad'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 300.0,
+          "width": 536.0,
+          "x": 728.0,
+          "y": 406.0,
+          "z": 900.0,
+          "tabOrder": 900
+        }
+      ],
       "width": 1280.0
     },
     {
@@ -73,7 +406,78 @@
       "height": 720.0,
       "name": "ReportSectionCustomerDetail",
       "ordinal": 3,
-      "visualContainers": [],
+      "visualContainers": [
+        {
+          "config": "{\"name\": \"eead141cf0c05c7d90a9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 100, \"width\": 1280, \"height\": 54, \"tabOrder\": 100}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"CUSTOMER DETAIL  |  Vista de Detalle de Cliente\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"14pt\", \"color\": \"#ffffff\"}}]}, {\"textRuns\": [{\"value\": \"Agrega DimCustomer[Customer Name] al panel de Obtencion de detalles (Drillthrough) si deseas navegar desde Pagina 3\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9pt\", \"color\": \"#cbd5e1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 54.0,
+          "width": 1280.0,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 100.0,
+          "tabOrder": 100
+        },
+        {
+          "config": "{\"name\": \"7a87a870617851da9c57\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 62, \"z\": 200, \"width\": 320, \"height\": 48, \"tabOrder\": 200}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimCustomer.Customer Name\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimCustomer\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Customer Name\"}, \"Name\": \"DimCustomer.Customer Name\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 320.0,
+          "x": 16.0,
+          "y": 62.0,
+          "z": 200.0,
+          "tabOrder": 200
+        },
+        {
+          "config": "{\"name\": \"baf94a6eacf45ae3a24b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 118, \"z\": 300, \"width\": 300, \"height\": 86, \"tabOrder\": 300}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Sales\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 300.0,
+          "x": 16.0,
+          "y": 118.0,
+          "z": 300.0,
+          "tabOrder": 300
+        },
+        {
+          "config": "{\"name\": \"a0e104f95e3a5d2789e6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 332, \"y\": 118, \"z\": 400, \"width\": 300, \"height\": 86, \"tabOrder\": 400}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 300.0,
+          "x": 332.0,
+          "y": 118.0,
+          "z": 400.0,
+          "tabOrder": 400
+        },
+        {
+          "config": "{\"name\": \"9aab97931a55535b9ce8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 118, \"z\": 500, \"width\": 300, \"height\": 86, \"tabOrder\": 500}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Profit Margin\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 300.0,
+          "x": 648.0,
+          "y": 118.0,
+          "z": 500.0,
+          "tabOrder": 500
+        },
+        {
+          "config": "{\"name\": \"e1f96aaebfa95fbfa319\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 964, \"y\": 118, \"z\": 600, \"width\": 300, \"height\": 86, \"tabOrder\": 600}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Orders\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Orders\"}, \"Name\": \"_Measures.Total Orders\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 300.0,
+          "x": 964.0,
+          "y": 118.0,
+          "z": 600.0,
+          "tabOrder": 600
+        },
+        {
+          "config": "{\"name\": \"8606d40b67385714aeb7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 214, \"z\": 700, \"width\": 1248, \"height\": 492, \"tabOrder\": 700}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSales.Order ID\"}, {\"queryRef\": \"DimDate.Date\"}, {\"queryRef\": \"DimProduct.Category\"}, {\"queryRef\": \"DimProduct.Sub-Category\"}, {\"queryRef\": \"DimProduct.Product Name\"}, {\"queryRef\": \"_Measures.Total Sales\"}, {\"queryRef\": \"_Measures.Average Discount\"}, {\"queryRef\": \"_Measures.Total Profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"FactSales\", \"Type\": 0}, {\"Name\": \"d\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Order ID\"}, \"Name\": \"FactSales.Order ID\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"Date\"}, \"Name\": \"DimDate.Date\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Category\"}, \"Name\": \"DimProduct.Category\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Sub-Category\"}, \"Name\": \"DimProduct.Sub-Category\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Product Name\"}, \"Name\": \"DimProduct.Product Name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Historial Detallado de Pedidos'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 492.0,
+          "width": 1248.0,
+          "x": 16.0,
+          "y": 214.0,
+          "z": 700.0,
+          "tabOrder": 700
+        }
+      ],
       "width": 1280.0
     },
     {
@@ -84,7 +488,98 @@
       "height": 720.0,
       "name": "ReportSectionRegionalDetail",
       "ordinal": 4,
-      "visualContainers": [],
+      "visualContainers": [
+        {
+          "config": "{\"name\": \"52fea28072605bb38ef0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 100, \"width\": 1280, \"height\": 54, \"tabOrder\": 100}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"REGIONAL DETAIL  |  Vista de Detalle Territorial\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontFamily\": \"Segoe UI\", \"fontSize\": \"14pt\", \"color\": \"#ffffff\"}}]}, {\"textRuns\": [{\"value\": \"Desempeno granular por estado, ciudad y categoria\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9pt\", \"color\": \"#cbd5e1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F2942'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 54.0,
+          "width": 1280.0,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 100.0,
+          "tabOrder": 100
+        },
+        {
+          "config": "{\"name\": \"35e85d1c65fe5d5bad11\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 62, \"z\": 200, \"width\": 220, \"height\": 48, \"tabOrder\": 200}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimGeography.Region\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"g\", \"Entity\": \"DimGeography\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"Region\"}, \"Name\": \"DimGeography.Region\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 220.0,
+          "x": 16.0,
+          "y": 62.0,
+          "z": 200.0,
+          "tabOrder": 200
+        },
+        {
+          "config": "{\"name\": \"ff81a45a9a845fde8734\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 246, \"y\": 62, \"z\": 300, \"width\": 260, \"height\": 48, \"tabOrder\": 300}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimGeography.State\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"g\", \"Entity\": \"DimGeography\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"State\"}, \"Name\": \"DimGeography.State\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 48.0,
+          "width": 260.0,
+          "x": 246.0,
+          "y": 62.0,
+          "z": 300.0,
+          "tabOrder": 300
+        },
+        {
+          "config": "{\"name\": \"4f55960851e050a4a41d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 118, \"z\": 400, \"width\": 300, \"height\": 86, \"tabOrder\": 400}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Sales\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 300.0,
+          "x": 16.0,
+          "y": 118.0,
+          "z": 400.0,
+          "tabOrder": 400
+        },
+        {
+          "config": "{\"name\": \"b9c2b66bd80659c08449\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 332, \"y\": 118, \"z\": 500, \"width\": 300, \"height\": 86, \"tabOrder\": 500}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 300.0,
+          "x": 332.0,
+          "y": 118.0,
+          "z": 500.0,
+          "tabOrder": 500
+        },
+        {
+          "config": "{\"name\": \"b9f63240840853e4a99e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 118, \"z\": 600, \"width\": 300, \"height\": 86, \"tabOrder\": 600}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Profit Margin\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 300.0,
+          "x": 648.0,
+          "y": 118.0,
+          "z": 600.0,
+          "tabOrder": 600
+        },
+        {
+          "config": "{\"name\": \"928de0094702557bb565\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 964, \"y\": 118, \"z\": 700, \"width\": 300, \"height\": 86, \"tabOrder\": 700}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Average Discount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]",
+          "height": 86.0,
+          "width": 300.0,
+          "x": 964.0,
+          "y": 118.0,
+          "z": 700.0,
+          "tabOrder": 700
+        },
+        {
+          "config": "{\"name\": \"cb9fcb389d935d13a79e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 214, \"z\": 800, \"width\": 520, \"height\": 492, \"tabOrder\": 800}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimProduct.Sub-Category\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Total Profit\"}], \"Tooltips\": [{\"queryRef\": \"_Measures.Total Sales\"}, {\"queryRef\": \"_Measures.Profit Margin\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"DimProduct\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Sub-Category\"}, \"Name\": \"DimProduct.Sub-Category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ganancia por Subcategoria en Territorio Seleccionado'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 492.0,
+          "width": 520.0,
+          "x": 16.0,
+          "y": 214.0,
+          "z": 800.0,
+          "tabOrder": 800
+        },
+        {
+          "config": "{\"name\": \"ad2861e208d15f118b1b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 548, \"y\": 214, \"z\": 900, \"width\": 716, \"height\": 492, \"tabOrder\": 900}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"DimGeography.State\"}, {\"queryRef\": \"DimGeography.City\"}, {\"queryRef\": \"_Measures.Total Orders\"}, {\"queryRef\": \"_Measures.Total Sales\"}, {\"queryRef\": \"_Measures.Total Profit\"}, {\"queryRef\": \"_Measures.Profit Margin\"}, {\"queryRef\": \"_Measures.Average Discount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"g\", \"Entity\": \"DimGeography\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"State\"}, \"Name\": \"DimGeography.State\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"g\"}}, \"Property\": \"City\"}, \"Name\": \"DimGeography.City\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Orders\"}, \"Name\": \"_Measures.Total Orders\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"_Measures.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"_Measures.Total Profit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Profit Margin\"}, \"Name\": \"_Measures.Profit Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Average Discount\"}, \"Name\": \"_Measures.Average Discount\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Sales\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rendimiento Detallado por Estado y Ciudad'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 492.0,
+          "width": 716.0,
+          "x": 548.0,
+          "y": 214.0,
+          "z": 900.0,
+          "tabOrder": 900
+        }
+      ],
       "width": 1280.0
     }
   ]

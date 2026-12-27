@@ -929,9 +929,9 @@
             "name": "Product Ranking",
             "expression": [
               "IF (",
-              "    HASONEVALUE ( DimProduct[ProductKey] ) || HASONEVALUE ( DimProduct[Product Name] ),",
+              "    HASONEVALUE ( DimProduct[Product Name] ),",
               "    RANKX (",
-              "        ALLSELECTED ( DimProduct[ProductKey], DimProduct[Product Name] ),",
+              "        ALLSELECTED ( DimProduct[Product Name] ),",
               "        [Total Sales],",
               "        ,",
               "        DESC,",
@@ -945,12 +945,79 @@
             "description": "Dynamic sales rank across selected products."
           },
           {
+            "name": "Product Profit Ranking",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( DimProduct[Product Name] ),",
+              "    RANKX (",
+              "        ALLSELECTED ( DimProduct[Product Name] ),",
+              "        [Total Profit],",
+              "        ,",
+              "        DESC,",
+              "        Dense",
+              "    )",
+              ")"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "63da088d-8531-51bb-ac42-0a8eadc95999",
+            "description": "Dynamic profit rank across selected products."
+          },
+          {
+            "name": "Top 10 Products Sales",
+            "expression": [
+              "IF (",
+              "    [Product Ranking] <= 10 && NOT ISBLANK ( [Product Ranking] ),",
+              "    [Total Sales]",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "8269c23b-92d9-5a89-aa3a-ca82e67b5d52",
+            "description": "Sales filtered dynamically to the Top 10 products."
+          },
+          {
+            "name": "Top 10 Products Profit",
+            "expression": [
+              "IF (",
+              "    [Product Profit Ranking] <= 10 && NOT ISBLANK ( [Product Profit Ranking] ),",
+              "    [Total Profit]",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "0b5899e9-97ab-509b-b0ac-e827ae1667c1",
+            "description": "Profit filtered dynamically to the Top 10 most profitable products."
+          },
+          {
+            "name": "Top 10 Loss Products",
+            "expression": [
+              "VAR LossRank =",
+              "    IF (",
+              "        HASONEVALUE ( DimProduct[Product Name] ) && [Total Profit] < 0,",
+              "        RANKX (",
+              "            FILTER ( ALLSELECTED ( DimProduct[Product Name] ), [Total Profit] < 0 ),",
+              "            [Total Profit],",
+              "            ,",
+              "            ASC,",
+              "            Dense",
+              "        )",
+              "    )",
+              "RETURN",
+              "    IF ( LossRank <= 10 && NOT ISBLANK ( LossRank ), [Total Profit] )"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "ae0e6384-e76c-5c2a-ac04-c54711988ab2",
+            "description": "Profit filtered dynamically to the Top 10 loss-making products."
+          },
+          {
             "name": "Customer Ranking",
             "expression": [
               "IF (",
-              "    HASONEVALUE ( DimCustomer[Customer ID] ) || HASONEVALUE ( DimCustomer[Customer Name] ),",
+              "    HASONEVALUE ( DimCustomer[Customer Name] ),",
               "    RANKX (",
-              "        ALLSELECTED ( DimCustomer[Customer ID], DimCustomer[Customer Name] ),",
+              "        ALLSELECTED ( DimCustomer[Customer Name] ),",
               "        [Total Sales],",
               "        ,",
               "        DESC,",
@@ -962,6 +1029,19 @@
             "displayFolder": "03. Product & Customer Analysis",
             "lineageTag": "e218cb09-1d95-533d-8d9a-94db9e7263e4",
             "description": "Dynamic sales rank across selected customers."
+          },
+          {
+            "name": "Top 10 Customers Sales",
+            "expression": [
+              "IF (",
+              "    [Customer Ranking] <= 10 && NOT ISBLANK ( [Customer Ranking] ),",
+              "    [Total Sales]",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "81b73178-ecc0-5244-8220-924f18303735",
+            "description": "Sales filtered dynamically to the Top 10 customers."
           },
           {
             "name": "Sales by Category",
