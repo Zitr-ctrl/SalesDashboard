@@ -1,70 +1,70 @@
-# Power BI Desktop Implementation Guide (`Retail_Sales_Dashboard.pbix`)
+# Guía de Implementación en Power BI Desktop (`Retail_Sales_Dashboard.pbix`)
 
-> **Transparency Note:** Binary `.pbix` files cannot be compiled reliably outside Power BI Desktop. Rather than fabricating or simulating a binary `.pbix`, this folder contains **100% production-ready Power BI source assets** (Power Query M scripts, DAX measure library, Corporate JSON Theme, and pixel-level visual specifications) so you can assemble the exact `.pbix` in Power BI Desktop in ~15 minutes.
+> **Nota de transparencia:** Un archivo binario `.pbix` no puede compilarse de forma confiable fuera de Power BI Desktop. En lugar de simular un `.pbix`, esta carpeta reúne **todos los activos productivos listos para importar** (scripts Power Query M, librería de medidas DAX, tema corporativo JSON y especificación detallada de diseño) para que ensambles el archivo exacto en Power BI Desktop en ~15 minutos.
 
-## Included Assets
+## Activos Incluidos
 
-| File / Folder | Purpose |
+| Archivo / Carpeta | Propósito |
 |---|---|
-| `power_query/stg_Superstore.m` | Staging ETL query (`cp1252`, `en-US` dates, text cleanup, ZIP padding, deduplication) |
-| `power_query/DimDate.m` | Continuous 2014–2018 Date dimension |
-| `power_query/DimProduct.m` | Product dimension with surrogate `ProductKey` (resolves 32 `Product ID` collisions) |
-| `power_query/DimCustomer.m` | Customer dimension (`Customer ID`) |
-| `power_query/DimGeography.m` | Geography dimension with surrogate `GeographyKey` (resolves ZIP `92024` collision) |
-| `power_query/FactSales.m` | Line-item Fact table with surrogate FKs and numeric measures |
-| `dax/measures.dax` | Complete library of 25 DAX measures organized in 4 display folders |
-| `theme/retail_corporate_theme.json` | Corporate Power BI JSON theme (colors, fonts, card borders, shadows) |
-| `dashboard_design_spec.md` | Complete 3-page layout + 2 Drillthrough pages blueprint |
+| `power_query/stg_Superstore.m` | Consulta staging ETL (`cp1252`, fechas `en-US`, limpieza de texto, padding ZIP, deduplicación) |
+| `power_query/DimDate.m` | Dimensión calendario continua `2014–2018` |
+| `power_query/DimProduct.m` | Dimensión de productos con clave subrogada `ProductKey` (resuelve 32 colisiones de `Product ID`) |
+| `power_query/DimCustomer.m` | Dimensión de clientes (`Customer ID`) |
+| `power_query/DimGeography.m` | Dimensión geográfica con clave subrogada `GeographyKey` (resuelve colisión del ZIP `92024`) |
+| `power_query/FactSales.m` | Tabla de hechos a nivel de línea de pedido con claves subrogadas y métricas numéricas |
+| `dax/measures.dax` | Librería completa de 25 medidas DAX agrupadas en 4 carpetas |
+| `theme/retail_corporate_theme.json` | Tema corporativo JSON para Power BI (paleta, tipografía, tarjetas y sombras) |
+| `dashboard_design_spec.md` | Especificación de diseño de las 3 páginas principales y 2 páginas de Drillthrough |
 
 ---
 
-## Step-by-Step Build Instructions in Power BI Desktop
+## Pasos Exactos para Construir el `.pbix` en Power BI Desktop
 
-### Step 1: Configure Options & Parameter
-1. Open **Power BI Desktop** → **File → Options and settings → Options → Current File → Data Load**.
-2. **Uncheck** *Auto date/time* (we use our custom `DimDate` table).
-3. Click **Transform data** to open Power Query Editor.
-4. Click **Manage Parameters → New Parameter**:
-   - **Name:** `pDataFilePath`
-   - **Type:** `Text`
-   - **Current Value:** Full local path to `data/raw/Sample - Superstore.csv` (e.g., `C:\...\retail-sales-performance\data\raw\Sample - Superstore.csv`).
+### Paso 1: Configurar Opciones y Parámetro
+1. Abre **Power BI Desktop** → **Archivo → Opciones y configuración → Opciones → Archivo actual → Carga de datos**.
+2. **Desactiva** *Inteligencia de tiempo / Fecha y hora automáticas* (usaremos `DimDate`).
+3. Haz clic en **Transformar datos** para abrir el Editor de Power Query.
+4. Selecciona **Administrar parámetros → Nuevo parámetro**:
+   - **Nombre:** `pDataFilePath`
+   - **Tipo:** `Texto`
+   - **Valor actual:** Ruta local completa a `data/raw/Sample - Superstore.csv`.
 
-### Step 2: Load Power Query M Scripts
-1. For each `.m` file in `powerbi/power_query/`, click **New Source → Blank Query**, open **Advanced Editor**, paste the M code, and rename the query exactly to the filename (without `.m`):
-   - `stg_Superstore` → **Right-click → Uncheck "Enable load"** (staging only!)
-   - `DimDate` (Enable load)
-   - `DimProduct` (Enable load)
-   - `DimCustomer` (Enable load)
-   - `DimGeography` (Enable load)
-   - `FactSales` (Enable load)
-2. Click **Close & Apply**.
-   *(Shortcut alternative: You can also import the pre-validated CSVs from `data/processed/` directly via Get Data → Text/CSV after running `python scripts/etl_and_validate.py`.)*
+### Paso 2: Cargar los Scripts Power Query (M)
+1. Para cada archivo `.m` en `powerbi/power_query/`, ve a **Nuevo origen → Consulta en blanco**, abre el **Editor avanzado**, pega el código M y renombra la consulta exactamente igual que el archivo (sin `.m`):
+   - `stg_Superstore` → **Clic derecho → Desmarcar "Habilitar carga"** (solo staging).
+   - `DimDate` (Habilitar carga)
+   - `DimProduct` (Habilitar carga)
+   - `DimCustomer` (Habilitar carga)
+   - `DimGeography` (Habilitar carga)
+   - `FactSales` (Habilitar carga)
+2. Haz clic en **Cerrar y aplicar**.
+   *(Atajo alternativo: también puedes cargar directamente los 5 CSV validados de `data/processed/` generados con `python scripts/etl_and_validate.py`.)*
 
-### Step 3: Configure the Star Schema (Model View)
-1. Switch to **Model View** and verify/create these single-directional (`1:*`) relationships:
-   - `DimDate[Date]` (1) → `FactSales[Order Date]` (*) — **Active**
-   - `DimDate[Date]` (1) → `FactSales[Ship Date]` (*) — **Inactive**
-   - `DimProduct[ProductKey]` (1) → `FactSales[ProductKey]` (*) — **Active**
-   - `DimCustomer[Customer ID]` (1) → `FactSales[Customer ID]` (*) — **Active**
-   - `DimGeography[GeographyKey]` (1) → `FactSales[GeographyKey]` (*) — **Active**
-2. Right-click `DimDate` → **Mark as date table** → select `DimDate[Date]`.
-3. Configure **Sort by Column** on `DimDate`:
+### Paso 3: Configurar el Star Schema (Vista de Modelo)
+1. En **Vista de Modelo**, verifica/crea las siguientes relaciones de dirección única (`1:*`):
+   - `DimDate[Date]` (1) → `FactSales[Order Date]` (*) — **Activa**
+   - `DimDate[Date]` (1) → `FactSales[Ship Date]` (*) — **Inactiva**
+   - `DimProduct[ProductKey]` (1) → `FactSales[ProductKey]` (*) — **Activa**
+   - `DimCustomer[Customer ID]` (1) → `FactSales[Customer ID]` (*) — **Activa**
+   - `DimGeography[GeographyKey]` (1) → `FactSales[GeographyKey]` (*) — **Activa**
+2. Clic derecho en `DimDate` → **Marcar como tabla de fechas** → elegir `DimDate[Date]`.
+3. Configura **Ordenar por columna** en `DimDate`:
    - `Month` → `Month Number`
    - `Month Short` → `Month Number`
    - `Quarter` → `Quarter Number`
    - `Year Month` → `Year Month Sort`
-4. Set **Data Categories** on `DimGeography` (`Country/Region`, `State or Province`, `City`, `Postal Code`).
-5. Hide foreign/technical keys on `FactSales` (`Row ID`, `ProductKey`, `Customer ID`, `GeographyKey`, `Order Date`, `Ship Date`) and sort helper columns on `DimDate`.
+4. Asigna **Categorías de datos** en `DimGeography` (`Country/Region`, `State or Province`, `City`, `Postal Code`).
+5. Oculta las claves técnicas y foráneas en `FactSales` (`Row ID`, `ProductKey`, `Customer ID`, `GeographyKey`, `Order Date`, `Ship Date`) y las columnas auxiliares de orden en `DimDate`.
 
-### Step 4: Create the `Measures` Table & Load DAX
-1. **Home → Enter Data** → Name table `Measures` → Click **Load**.
-2. Create each measure from `powerbi/dax/measures.dax` inside `Measures`, assigning Display Folders (`01. Core KPIs`, `02. Time Intelligence`, `03. Product & Customer Analysis`, `04. Profitability & Risk Diagnostics`) and number formats.
-3. Delete the empty placeholder `Column1` from `Measures` (the table icon automatically turns into a calculator icon).
-4. Validate KPI cards against the independent Python benchmarks in `documentation/dax_measures.md`:
+### Paso 4: Crear la Tabla `Measures` y Cargar Medidas DAX
+1. **Inicio → Especificar datos** → nombra la tabla `Measures` → clic en **Cargar**.
+2. Crea cada medida definida en `powerbi/dax/measures.dax` dentro de `Measures`, asignando sus carpetas de visualización (`01. Core KPIs`, `02. Time Intelligence`, `03. Product & Customer Analysis`, `04. Profitability & Risk Diagnostics`) y formatos numéricos.
+3. Elimina la columna vacía `Column1` de `Measures` (el icono de la tabla cambiará automáticamente a calculadora).
+4. Valida las tarjetas KPI contra los benchmarks de `documentation/dax_measures.md`:
    - `Total Sales` = `$2,296,919.49` | `Total Profit` = `$286,409.08` | `Profit Margin` = `12.47%` | `Total Orders` = `5,009` | `Total Customers` = `793`.
 
-### Step 5: Apply Theme & Build Report Pages
-1. **View → Themes → Browse for themes** → select `powerbi/theme/retail_corporate_theme.json`.
-2. Build the 3 main pages (**Executive Overview**, **Product Performance**, **Customer & Regional Analysis**) and 2 hidden Drillthrough pages (**Customer Detail**, **Regional Detail**) following `powerbi/dashboard_design_spec.md`.
-3. Save as `powerbi/Retail_Sales_Dashboard.pbix`.
-4. Export screenshots of the 3 main pages to replace the preview renders in `screenshots/`.
+### Paso 5: Aplicar el Tema y Armar las Visualizaciones
+1. **Ver → Temas → Examinar temas** → selecciona `powerbi/theme/retail_corporate_theme.json`.
+2. Construye las 3 páginas principales (**Executive Overview**, **Product Performance**, **Customer & Regional Analysis**) y las 2 páginas ocultas de Drillthrough (**Customer Detail**, **Regional Detail**) siguiendo `powerbi/dashboard_design_spec.md`.
+3. Guarda el archivo como `powerbi/Retail_Sales_Dashboard.pbix`.
+4. Opcionalmente, exporta las capturas de las 3 páginas y reemplaza las vistas previas en `screenshots/`.

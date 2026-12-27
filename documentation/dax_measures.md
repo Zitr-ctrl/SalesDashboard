@@ -1,12 +1,12 @@
-# DAX Measures Documentation & Validation
+# Documentación y Validación de Medidas DAX
 
-All measures are stored inside a dedicated **Measures** table (no data columns) and grouped into four display folders for discoverability and maintainability. The complete copy-paste script is available in [measures.dax](../powerbi/dax/measures.dax).
+Todas las medidas se centralizan en una tabla independiente llamada **`Measures`** (sin columnas de datos) y se agrupan en cuatro carpetas de visualización (*Display Folders*) para facilitar su mantenimiento. El código completo listo para copiar se encuentra en [measures.dax](../powerbi/dax/measures.dax).
 
 ---
 
-## 1. Core KPIs (`01. Core KPIs`)
+## 1. KPI Principales (`01. Core KPIs`)
 
-| Measure | DAX Expression | Format | Validated Full-Period Benchmark (2014–2017) |
+| Medida | Expresión DAX | Formato | Valor Validado (2014–2017) |
 |---|---|---|---|
 | `Total Sales` | `SUM ( FactSales[Sales] )` | `$#,##0.00` | **$2,296,919.49** |
 | `Total Profit` | `SUM ( FactSales[Profit] )` | `$#,##0.00` | **$286,409.08** |
@@ -18,34 +18,34 @@ All measures are stored inside a dedicated **Measures** table (no data columns) 
 | `Average Discount` | `AVERAGE ( FactSales[Discount] )` | `0.00%` | **15.62%** |
 | `Weighted Average Discount` | `DIVIDE ( SUMX ( FactSales, FactSales[Discount] * FactSales[Sales] ), [Total Sales], 0 )` | `0.00%` | **14.04%** |
 
-> **Why `DISTINCTCOUNT` for `Total Orders`?** `FactSales` operates at the **order line-item** grain (9,993 rows). Using `COUNTROWS` would overcount orders by ~2x; `DISTINCTCOUNT(FactSales[Order ID])` guarantees accurate order counts and AOV at any filter granularity.
+> **¿Por qué usar `DISTINCTCOUNT` en `Total Orders`?** Porque `FactSales` tiene granularidad de **línea de producto** (`9,993` filas). Usar `COUNTROWS` duplicaría artificialmente el conteo de pedidos; `DISTINCTCOUNT(FactSales[Order ID])` garantiza conteos exactos y un `Average Order Value` correcto en cualquier contexto de filtro.
 
 ---
 
-## 2. Time Intelligence (`02. Time Intelligence`)
+## 2. Inteligencia Temporal (`02. Time Intelligence`)
 
-All time-intelligence measures rely on `DimDate` being marked as the official Date Table on `DimDate[Date]`.
+Requiere marcar `DimDate` como tabla de fechas oficial sobre `DimDate[Date]`.
 
-| Measure | Purpose & Key Pattern | Format |
+| Medida | Propósito y Patrón DAX | Formato |
 |---|---|---|
 | `Sales LY` | `CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( DimDate[Date] ) )` | `$#,##0` |
-| `Sales YoY %` | Uses `VAR` caching + `DIVIDE` with `NOT ISBLANK` guard so 2014 displays blank instead of `Infinity` or `+100%`. | `+0.0%;-0.0%;0.0%` |
-| `Sales YTD` | `TOTALYTD ( [Total Sales], DimDate[Date] )` wrapped in `IF ( NOT ISBLANK ( [Total Sales] ), ... )` so empty 2018 dates do not flat-line. | `$#,##0` |
+| `Sales YoY %` | Usa variables `VAR` + `DIVIDE` con validación `NOT ISBLANK` para evitar errores o `+100%` en el año base (`2014`). | `+0.0%;-0.0%;0.0%` |
+| `Sales YTD` | `TOTALYTD ( [Total Sales], DimDate[Date] )` protegida con `IF ( NOT ISBLANK ( [Total Sales] ), ... )` para no proyectar línea plana en 2018. | `$#,##0` |
 | `Previous Month Sales` | `CALCULATE ( [Total Sales], PREVIOUSMONTH ( DimDate[Date] ) )` | `$#,##0` |
-| `Monthly Sales Growth` | Month-over-month growth % using `VAR` + `DIVIDE` against `[Previous Month Sales]`. | `+0.0%;-0.0%;0.0%` |
-| `Profit LY` / `Profit YoY %` | Same-period-last-year profit comparison using `ABS(PriorYearProfit)` in denominator for sign-safe percentage change. | `$#,##0` / `+0.0%` |
+| `Monthly Sales Growth` | Crecimiento mensual (MoM %) usando `VAR` + `DIVIDE` respecto a `[Previous Month Sales]`. | `+0.0%;-0.0%;0.0%` |
+| `Profit LY` / `Profit YoY %` | Comparación interanual de ganancia usando `ABS(PriorYearProfit)` en el denominador para manejar correctamente cambios de signo. | `$#,##0` / `+0.0%` |
 
-### Independent Time-Intelligence Validation Benchmarks (Verified in Python)
+### Benchmarks Independientes de Validación Temporal (Verificados en Python)
 
-#### Annual YoY Reconciliation
-| Year | `Total Sales` | `Sales LY` | `Sales YoY %` | `Total Profit` | `Profit Margin` |
+#### Conciliación Anual (YoY)
+| Año | `Total Sales` | `Sales LY` | `Sales YoY %` | `Total Profit` | `Profit Margin` |
 |---|---:|---:|---:|---:|---:|
-| 2014 | $483,966.13 | *(blank)* | *(blank)* | $49,556.03 | 10.24% |
+| 2014 | $483,966.13 | *(en blanco)* | *(en blanco)* | $49,556.03 | 10.24% |
 | 2015 | $470,532.51 | $483,966.13 | -2.78% | $61,618.60 | 13.10% |
 | 2016 | $609,205.60 | $470,532.51 | +29.47% | $81,795.17 | 13.43% |
 | 2017 | $733,215.26 | $609,205.60 | +20.36% | $93,439.27 | 12.74% |
 
-#### Monthly Reconciliation Sample (2017)
+#### Muestra de Conciliación Mensual (2017)
 | `Year Month` | `Total Sales` | `Previous Month Sales` | `Monthly Sales Growth` | `Sales YTD` |
 |---|---:|---:|---:|---:|
 | 2017-01 | $43,971.37 | $96,999.04 *(2016-12)* | -54.67% | $43,971.37 |
@@ -57,27 +57,27 @@ All time-intelligence measures rely on `DimDate` being marked as the official Da
 
 ---
 
-## 3. Product, Customer & Diagnostic Measures (`03` & `04`)
+## 3. Medidas de Productos, Clientes y Diagnóstico (`03` y `04`)
 
-| Measure | DAX Pattern | Business Purpose |
+| Medida | Patrón DAX | Propósito de Negocio |
 |---|---|---|
-| `Product Ranking` | `RANKX ( ALLSELECTED ( DimProduct[ProductKey], DimProduct[Product Name] ), [Total Sales], , DESC, Dense )` | Dynamic ranking respecting slicers; guarded by `HASONEVALUE` so total rows remain blank. |
-| `Customer Ranking` | `RANKX ( ALLSELECTED ( DimCustomer[Customer ID], DimCustomer[Customer Name] ), [Total Sales], , DESC, Dense )` | Dynamic customer rank for Top 10 tables and Drillthrough pages. |
-| `Sales by Category` | `CALCULATE ( [Total Sales], KEEPFILTERS ( VALUES ( DimProduct[Category] ) ) )` | Explicit category-scoped revenue measure (`Technology: $836,154.03`, `Furniture: $741,718.42`, `Office Supplies: $719,047.03`). |
-| `Profit by Category` | `CALCULATE ( [Total Profit], KEEPFILTERS ( VALUES ( DimProduct[Category] ) ) )` | Explicit category-scoped profit (`Technology: $145,454.95`, `Office Supplies: $122,490.80`, `Furniture: $18,463.33`). |
-| `Sales by Segment` | `CALCULATE ( [Total Sales], KEEPFILTERS ( VALUES ( DimCustomer[Segment] ) ) )` | Segment revenue (`Consumer: $1,161,401.34`, `Corporate: $706,146.37`, `Home Office: $429,371.78`). |
-| `Category Sales Share %` / `Segment Sales Share %` | `DIVIDE` over `ALLSELECTED` parent | Shows exact mix % dynamically inside slicers. |
-| `Loss-Making Lines` / `Loss-Making Lines %` | `CALCULATE ( COUNTROWS ( FactSales ), FactSales[Profit] < 0 )` | Tracks operational loss frequency (`1,870` lines / `18.71%`). |
-| `Total Loss Amount` | `CALCULATE ( [Total Profit], FactSales[Profit] < 0 )` | Quantifies gross dollar leakage on unprofitable lines (`-$156,119.23` across all negative lines). |
-| `High Discount Sales (>20%)` / `High Discount Profit (>20%)` | `CALCULATE ( ..., FactSales[Discount] > 0.20 )` | Isolates the exact discount threshold (`$362,488.78` sales / `-$135,364.00` net loss). |
-| `Profitability Status Color` | `SWITCH ( TRUE(), ... )` | Drives consistent conditional formatting across tables and bar charts (Crimson `< 0%`, Amber `0–10%`, Emerald `>= 10%`). |
+| `Product Ranking` | `RANKX ( ALLSELECTED ( DimProduct[ProductKey], DimProduct[Product Name] ), [Total Sales], , DESC, Dense )` | Ranking dinámico de productos respetando filtros activos; protegido con `HASONEVALUE` para no mostrar rango en la fila de Total. |
+| `Customer Ranking` | `RANKX ( ALLSELECTED ( DimCustomer[Customer ID], DimCustomer[Customer Name] ), [Total Sales], , DESC, Dense )` | Ranking dinámico de clientes para la tabla Top 10 y el Drillthrough. |
+| `Sales by Category` | `CALCULATE ( [Total Sales], KEEPFILTERS ( VALUES ( DimProduct[Category] ) ) )` | Ventas por categoría (`Technology: $836,154.03`, `Furniture: $741,718.42`, `Office Supplies: $719,047.03`). |
+| `Profit by Category` | `CALCULATE ( [Total Profit], KEEPFILTERS ( VALUES ( DimProduct[Category] ) ) )` | Ganancia por categoría (`Technology: $145,454.95`, `Office Supplies: $122,490.80`, `Furniture: $18,463.33`). |
+| `Sales by Segment` | `CALCULATE ( [Total Sales], KEEPFILTERS ( VALUES ( DimCustomer[Segment] ) ) )` | Ventas por segmento (`Consumer: $1,161,401.34`, `Corporate: $706,146.37`, `Home Office: $429,371.78`). |
+| `Category Sales Share %` / `Segment Sales Share %` | `DIVIDE` sobre `ALLSELECTED` | Calcula la participación porcentual dinámica dentro de los filtros seleccionados. |
+| `Loss-Making Lines` / `Loss-Making Lines %` | `CALCULATE ( COUNTROWS ( FactSales ), FactSales[Profit] < 0 )` | Frecuencia operativa de líneas en pérdida (`1,870` líneas / `18.71%`). |
+| `Total Loss Amount` | `CALCULATE ( [Total Profit], FactSales[Profit] < 0 )` | Cuantifica la pérdida bruta acumulada en líneas negativas (`-$156,119.23`). |
+| `High Discount Sales (>20%)` / `High Discount Profit (>20%)` | `CALCULATE ( ..., FactSales[Discount] > 0.20 )` | Aísla el punto de quiebre de descuentos (`$362,488.78` en ventas / `-$135,364.00` en pérdida neta). |
+| `Profitability Status Color` | `SWITCH ( TRUE(), ... )` | Controla el formato condicional uniforme (Rojo `< 0%`, Ámbar `0%–10%`, Verde `>= 10%`). |
 
 ---
 
-## 4. DAX Best Practices Applied
+## 4. Buenas Prácticas de DAX Aplicadas
 
-1. **Zero Calculated Columns for Ratios:** `Profit Margin`, `Average Order Value`, and `YoY %` are implemented strictly as measures so they aggregate accurately at every hierarchy level.
-2. **Safe Division:** Every ratio uses `DIVIDE()` rather than `/` to prevent division-by-zero errors.
-3. **Variable Caching (`VAR`):** Growth measures compute base measures once per evaluation context, improving VertiPaq speed and readability.
-4. **Clean Total Rows:** Ranking measures check `HASONEVALUE()` so grand total rows never show a misleading `#1` rank.
-5. **Independent Verification:** Every measure benchmark was cross-checked via `scripts/etl_and_validate.py` with `$0.00` discrepancy.
+1. **Cero columnas calculadas para ratios:** `Profit Margin`, `Average Order Value` y `YoY %` son estrictamente medidas para garantizar agregación correcta en cualquier nivel jerárquico.
+2. **División segura:** Todas las divisiones emplean `DIVIDE()` para prevenir errores de división por cero.
+3. **Almacenamiento en variables (`VAR`):** Evita evaluar múltiples veces una misma medida base, mejorando el rendimiento del motor VertiPaq.
+4. **Totales limpios:** Las medidas de ranking validan `HASONEVALUE()` para dejar en blanco la fila de Total.
+5. **Validación independiente:** Cada resultado fue conciliado en `scripts/etl_and_validate.py` con discrepancia de `$0.00`.

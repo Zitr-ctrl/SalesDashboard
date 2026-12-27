@@ -1,53 +1,53 @@
-# Business Problem & Analytical Scope
+# Problema de Negocio y Alcance Analítico
 
-## 1. Business Context
+## 1. Contexto Empresarial
 
-A U.S.-based retail company sells **Furniture**, **Office Supplies**, and **Technology** across four national regions (**West, East, Central, South**) to three customer segments (**Consumer, Corporate, Home Office**). While top-line revenue has grown strongly between 2014 and 2017 (`+51.50%` cumulative growth), management lacks a unified Business Intelligence solution to diagnose **where profitability is being created versus eroded** across products, geographies, customer accounts, and discount tiers.
+Una empresa minorista en Estados Unidos comercializa productos de las categorías **Furniture**, **Office Supplies** y **Technology** en cuatro regiones nacionales (**West, East, Central, South**) para tres segmentos de clientes (**Consumer, Corporate, Home Office**). Aunque las ventas han crecido con fuerza entre 2014 y 2017 (`+51.50%` acumulado), la dirección carece de una solución integral de Business Intelligence que permita diagnosticar **dónde se genera y dónde se destruye la rentabilidad** a nivel de productos, territorios, clientes y niveles de descuento.
 
-## 2. Core Problem Statement
+## 2. Planteamiento del Problema
 
-Despite generating **$2.30M in total sales**, overall operating profit margin sits at **12.47% ($286.41K)**—significantly below the **29.51%** margin achieved on full-price orders. Nearly **1 in 5 transaction lines (18.71%)** lose money, and entire categories (`Furniture` at `2.49%` margin) and major states (`Texas`, `Ohio`, `Pennsylvania`, `Illinois`) operate at substantial net losses.
+A pesar de alcanzar **$2.30M en ventas totales**, el margen de rentabilidad operativo global se sitúa en **12.47% ($286.41K)**, muy por debajo del margen de **29.51%** obtenido en ventas sin descuento. Casi **1 de cada 5 líneas de transacción (18.71%)** genera pérdidas, y categorías completas (`Furniture` con `2.49%` de margen) junto con estados clave (`Texas`, `Ohio`, `Pennsylvania`, `Illinois`) operan con pérdidas netas significativas.
 
-Leadership needs an executive-ready, self-service Power BI solution to:
-1. Monitor historical sales, profit, and growth KPIs with consistent definitions.
-2. Isolate high-revenue products and customer accounts that erode margin.
-3. Quantify the financial impact of discounting policies across categories and regions.
-4. Identify seasonal peaks to align inventory, staffing, and promotional budgets.
+La dirección comercial necesita una solución interactiva en Power BI que permita:
+1. Monitorear la evolución histórica de ventas, ganancias y crecimiento con definiciones de KPI estandarizadas.
+2. Identificar productos y cuentas de clientes de alto volumen que erosionan el margen.
+3. Cuantificar el impacto financiero de las políticas de descuentos por categoría y región.
+4. Detectar picos estacionales para planificar inventario, logística y campañas promocionales.
 
-## 3. Project Objectives
+## 3. Objetivos del Proyecto
 
-### General Objective
-Develop a scalable Business Intelligence solution following Star Schema and DAX best practices to evaluate commercial performance, uncover margin leakage, and deliver evidence-based recommendations to improve retail profitability.
+### Objetivo General
+Desarrollar una solución de Business Intelligence siguiendo buenas prácticas de modelado dimensional (*Star Schema*) y DAX para analizar el rendimiento comercial, detectar fugas de margen y formular recomendaciones respaldadas por datos para mejorar la rentabilidad.
 
-### Specific Objectives
-- Track multi-year and monthly sales evolution (`YoY`, `MoM`, `YTD`) and seasonal demand patterns.
-- Evaluate revenue and profit margins across categories, sub-categories, and individual products.
-- Identify loss-making products and high-volume/low-margin SKUs.
-- Assess regional, state, and city commercial performance to detect underperforming territories.
-- Analyze customer segments and top accounts by both revenue contribution and net profitability.
-- Measure the empirical relationship between discount tiers and profit margins.
+### Objetivos Específicos
+- Analizar la evolución histórica y mensual de ventas (`YoY`, `MoM`, `YTD`) y la estacionalidad comercial.
+- Evaluar ingresos y márgenes por categoría, subcategoría y producto individual.
+- Identificar productos con pérdidas y referencias de alto volumen pero baja rentabilidad.
+- Evaluar el rendimiento por región, estado y ciudad para detectar territorios deficitarios.
+- Analizar segmentos de clientes y cuentas principales combinando contribución en ventas y ganancia neta.
+- Medir la relación empírica entre niveles de descuento y rentabilidad.
 
-## 4. Business Questions & Dashboard Traceability
+## 4. Preguntas de Negocio y Trazabilidad en el Dashboard
 
-Every visual in the three-page Power BI dashboard maps directly to one of the 12 core business questions:
+Cada visualización del dashboard de tres páginas responde directamente a una de las 12 preguntas clave de negocio:
 
-| # | Business Question | Primary KPI / Measure | Dashboard Page & Visual |
+| # | Pregunta de Negocio | KPI / Medida Principal | Página y Visualización |
 |---|---|---|---|
-| 1 | What is the company's total sales? | `Total Sales` | Page 1 — Executive KPI Cards |
-| 2 | What is the total profit? | `Total Profit` | Page 1 — Executive KPI Cards |
-| 3 | What is the overall profit margin? | `Profit Margin` | Page 1 — Executive KPI Cards |
-| 4 | How do sales evolve month over month? | `Total Sales`, `Monthly Sales Growth`, `Sales LY` | Page 1 — Monthly Sales Trend Line Chart |
-| 5 | Which categories generate the highest revenue? | `Sales by Category`, `Total Sales` | Page 1 — Sales by Category Bar Chart |
-| 6 | Which products generate the highest profit? | `Total Profit`, `Product Ranking` | Page 2 — Top 10 Products by Profit |
-| 7 | Which products generate losses? | `Total Profit`, `Profit Margin` (filtered `< 0`) | Page 2 — Loss-Making Products Table & Bar Chart |
-| 8 | Which regions deliver the best commercial performance? | `Total Sales`, `Total Profit`, `Profit Margin` | Page 1 & Page 3 — Regional Sales & Profit Charts |
-| 9 | Which customer segments generate the highest sales? | `Sales by Segment`, `Total Orders` | Page 1 & Page 3 — Segment Donut & Orders by Segment |
-| 10 | Who are the most important customers? | `Total Sales`, `Total Profit`, `Customer Ranking` | Page 3 — Top 10 Customers Table + Drillthrough |
-| 11 | What relationship exists between discounts and profitability? | `Average Discount`, `Total Sales`, `Total Profit` | Page 2 — Discount vs. Sales & Profit Scatter Plot |
-| 12 | Are there peak seasons with higher commercial activity? | `Total Sales` by `Month` / `Quarter` | Page 1 — Monthly Evolution & Seasonality View |
+| 1 | ¿Cuál es el total de ventas de la empresa? | `Total Sales` | Página 1 — Tarjetas KPI Ejecutivas |
+| 2 | ¿Cuál es la ganancia total? | `Total Profit` | Página 1 — Tarjetas KPI Ejecutivas |
+| 3 | ¿Cuál es el margen de rentabilidad? | `Profit Margin` | Página 1 — Tarjetas KPI Ejecutivas |
+| 4 | ¿Cómo evolucionan las ventas mensualmente? | `Total Sales`, `Monthly Sales Growth`, `Sales LY` | Página 1 — Gráfico de líneas de evolución mensual |
+| 5 | ¿Qué categorías generan mayores ingresos? | `Sales by Category`, `Total Sales` | Página 1 — Barras agrupadas por categoría |
+| 6 | ¿Qué productos generan mayores ganancias? | `Total Profit`, `Product Ranking` | Página 2 — Top 10 productos por ganancias |
+| 7 | ¿Qué productos generan pérdidas? | `Total Profit`, `Profit Margin` (filtro `< 0`) | Página 2 — Top productos con pérdidas |
+| 8 | ¿Qué regiones tienen mejor rendimiento comercial? | `Total Sales`, `Total Profit`, `Profit Margin` | Página 1 y 3 — Comparativa regional y mapa geográfico |
+| 9 | ¿Qué segmentos de clientes generan mayores ventas? | `Sales by Segment`, `Total Orders` | Página 1 y 3 — Gráfico de anillo y pedidos por segmento |
+| 10 | ¿Cuáles son los clientes más importantes? | `Total Sales`, `Total Profit`, `Customer Ranking` | Página 3 — Tabla Top 10 clientes + Drillthrough |
+| 11 | ¿Qué relación existe entre los descuentos y la rentabilidad? | `Average Discount`, `Total Sales`, `Total Profit` | Página 2 — Gráfico de dispersión Descuento vs. Margen |
+| 12 | ¿Existen temporadas con mayor actividad comercial? | `Total Sales` por `Month` / `Quarter` | Página 1 — Evolución mensual con picos Q4 |
 
-## 5. Analytical Constraints & Assumptions
+## 5. Supuestos y Restricciones Analíticas
 
-- **Grain:** Each source row represents an **order line item**, not a unique order. Order-level KPIs (`Total Orders`, `Average Order Value`) must always use `DISTINCTCOUNT(FactSales[Order ID])`.
-- **No Cost Breakdown:** The dataset provides `Sales`, `Discount`, and `Profit`, but does not separate wholesale COGS, freight cost, or return rates. Therefore, causal claims are strictly bounded to what the empirical data demonstrates (e.g., strong observed association between discount tiers and negative profit margins).
-- **Geographic Scope:** Covers 48 contiguous U.S. states plus the District of Columbia (49 jurisdictions; Alaska and Hawaii are not present in the source dataset).
+- **Granularidad:** Cada fila del dataset corresponde a una **línea de producto dentro de un pedido**, no a un pedido independiente. Por ello, los indicadores de pedido (`Total Orders`, `Average Order Value`) deben utilizar siempre `DISTINCTCOUNT(FactSales[Order ID])`.
+- **Ausencia de desglose de costos:** El dataset incluye `Sales`, `Discount` y `Profit`, pero no desglosa costos mayoristas (COGS), fletes ni devoluciones. Las conclusiones se restringen estrictamente a la evidencia empírica observada sin asumir causalidades no demostrables.
+- **Cobertura geográfica:** Abarca 48 estados contiguos de EE.UU. más el Distrito de Columbia (`49` jurisdicciones; `Alaska` y `Hawaii` no figuran en el archivo fuente).

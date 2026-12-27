@@ -1,13 +1,13 @@
-# Dimensional Data Model (Star Schema)
+# Modelo Dimensional de Datos (Star Schema)
 
-## 1. Architecture Overview
+## 1. Arquitectura General
 
-The Power BI semantic model implements a clean **Star Schema** centered on `FactSales`, surrounded by four conformed dimension tables (`DimDate`, `DimProduct`, `DimCustomer`, `DimGeography`) and one dedicated measure container table (`Measures`).
+El modelo semántico de Power BI implementa una arquitectura **Star Schema** centrada en la tabla de hechos `FactSales`, rodeada por cuatro dimensiones conformadas (`DimDate`, `DimProduct`, `DimCustomer`, `DimGeography`) y una tabla independiente `Measures` para organizar todas las medidas DAX.
 
 ```mermaid
 erDiagram
-    DimDate ||--o{ FactSales : "Date (1) -> Order Date (*)[Active]"
-    DimDate ||..o{ FactSales : "Date (1) -> Ship Date (*)[Inactive]"
+    DimDate ||--o{ FactSales : "Date (1) -> Order Date (*)[Activa]"
+    DimDate ||..o{ FactSales : "Date (1) -> Ship Date (*)[Inactiva]"
     DimProduct ||--o{ FactSales : "ProductKey (1) -> ProductKey (*)"
     DimCustomer ||--o{ FactSales : "Customer ID (1) -> Customer ID (*)"
     DimGeography ||--o{ FactSales : "GeographyKey (1) -> GeographyKey (*)"
@@ -67,54 +67,54 @@ erDiagram
 
 ---
 
-## 2. Relationship Specification
+## 2. Especificación de Relaciones
 
-| From Table (Many-side) | Column | To Table (One-side) | Column | Cardinality | Cross-Filter Direction | Active | Purpose |
+| Tabla origen (Muchos) | Columna | Tabla destino (Uno) | Columna | Cardinalidad | Dirección de filtro | Activa | Propósito |
 |---|---|---|---|---|---|---|---|
-| `FactSales` | `Order Date` | `DimDate` | `Date` | Many-to-One (`*:1`) | Single (`DimDate → FactSales`) | **Yes** | Primary commercial reporting & Time Intelligence |
-| `FactSales` | `Ship Date` | `DimDate` | `Date` | Many-to-One (`*:1`) | Single (`DimDate → FactSales`) | No | Role-playing shipping analysis via `USERELATIONSHIP` |
-| `FactSales` | `ProductKey` | `DimProduct` | `ProductKey` | Many-to-One (`*:1`) | Single (`DimProduct → FactSales`) | **Yes** | Category, Sub-Category & Product performance |
-| `FactSales` | `Customer ID` | `DimCustomer` | `Customer ID` | Many-to-One (`*:1`) | Single (`DimCustomer → FactSales`) | **Yes** | Segment & customer-level analysis |
-| `FactSales` | `GeographyKey` | `DimGeography` | `GeographyKey` | Many-to-One (`*:1`) | Single (`DimGeography → FactSales`) | **Yes** | Region, State, City & ZIP geographic mapping |
+| `FactSales` | `Order Date` | `DimDate` | `Date` | Muchos a Uno (`*:1`) | Única (`DimDate → FactSales`) | **Sí** | Análisis comercial principal e inteligencia temporal |
+| `FactSales` | `Ship Date` | `DimDate` | `Date` | Muchos a Uno (`*:1`) | Única (`DimDate → FactSales`) | No | Análisis por fecha de envío mediante `USERELATIONSHIP` |
+| `FactSales` | `ProductKey` | `DimProduct` | `ProductKey` | Muchos a Uno (`*:1`) | Única (`DimProduct → FactSales`) | **Sí** | Rendimiento por categoría, subcategoría y producto |
+| `FactSales` | `Customer ID` | `DimCustomer` | `Customer ID` | Muchos a Uno (`*:1`) | Única (`DimCustomer → FactSales`) | **Sí** | Análisis de segmentos y cuentas de clientes |
+| `FactSales` | `GeographyKey` | `DimGeography` | `GeographyKey` | Muchos a Uno (`*:1`) | Única (`DimGeography → FactSales`) | **Sí** | Análisis por región, estado, ciudad y código postal |
 
 ---
 
-## 3. Critical Modeling Decisions & Rationale
+## 3. Decisiones Críticas de Modelado y Justificación
 
-### A. Why Surrogate Key `ProductKey` Instead of `Product ID`?
-During Phase 1 functional dependency testing, **32 `Product ID` values were found to map to two completely different `Product Name`s** (for example, `FUR-FU-10004848` maps to both *"Howard Miller 13-3/4" Diameter Brushed Chrome Round Wall Clock"* and *"DAX Solid Wood Frames"*).
-- **Risk if using `Product ID` directly:** Power BI would either fail to create a `1:*` relationship or force deduplication by `Product ID`, silently corrupting product names and merging unrelated SKUs in Top 10 / Loss-Making Product visuals.
-- **Solution:** `DimProduct` generates an integer surrogate key `ProductKey` over unique `(Product ID, Product Name)` combinations (`1,894` rows), preserving `Product ID` as an analytical attribute while enforcing strict `1:*` integrity.
+### A. ¿Por qué usar la clave subrogada `ProductKey` en lugar de `Product ID`?
+Durante el perfilado de dependencias funcionales en la Fase 1, se detectó que **32 códigos `Product ID` están asignados a dos nombres de producto completamente distintos** (por ejemplo, `FUR-FU-10004848` identifica tanto a *"Howard Miller 13-3/4" Diameter Brushed Chrome Round Wall Clock"* como a *"DAX Solid Wood Frames"*).
+- **Riesgo de usar `Product ID` directamente:** Power BI rechazaría la relación `1:*` o forzaría a deduplicar por `Product ID`, perdiendo nombres reales de productos y distorsionando los gráficos de *Top 10 productos* y *Productos con pérdidas*.
+- **Solución:** `DimProduct` genera la clave subrogada entera `ProductKey` sobre combinaciones únicas `(Product ID, Product Name)` (`1,894` filas), conservando `Product ID` como atributo analítico y garantizando relaciones `1:*` limpias.
 
-### B. Why Surrogate Key `GeographyKey` Instead of `Postal Code`?
-Functional dependency testing revealed that ZIP code **`92024` (California)** appears under both **`San Diego`** and **`Encinitas`**.
-- **Solution:** `DimGeography` uses an integer surrogate key `GeographyKey` over unique `(Country, Region, State, City, Postal Code)` tuples (`632` rows), preventing many-to-many ambiguity while retaining clean geographic hierarchies.
+### B. ¿Por qué usar la clave subrogada `GeographyKey` en lugar de `Postal Code`?
+Se verificó que el código postal **`92024` (California)** pertenece tanto a **`San Diego`** como a **`Encinitas`**.
+- **Solución:** `DimGeography` incorpora la clave subrogada `GeographyKey` sobre la combinación única `(Country, Region, State, City, Postal Code)` (`632` filas), evitando relaciones muchos-a-muchos y manteniendo intacta la jerarquía geográfica.
 
-### C. Why `DimDate` Spans `2014-01-01` to `2018-12-31`?
-- `Order Date` spans `2014-01-03` to `2017-12-30`, whereas `Ship Date` extends to `2018-01-05`.
-- Power BI Time Intelligence functions (`SAMEPERIODLASTYEAR`, `TOTALYTD`, `PREVIOUSMONTH`) require **contiguous full calendar years with zero gaps**. Extending `DimDate` through `2018-12-31` guarantees full referential coverage for both the active (`Order Date`) and inactive (`Ship Date`) relationships.
-- **Power BI Setting:** Mark `DimDate` as the official **Date Table** on `DimDate[Date]`, disable *Auto Date/Time* in File → Options → Current File → Data Load, and configure:
-  - `DimDate[Month]` → **Sort by Column** → `DimDate[Month Number]`
-  - `DimDate[Month Short]` → **Sort by Column** → `DimDate[Month Number]`
-  - `DimDate[Quarter]` → **Sort by Column** → `DimDate[Quarter Number]`
-  - `DimDate[Year Month]` → **Sort by Column** → `DimDate[Year Month Sort]`
+### C. ¿Por qué `DimDate` abarca `2014-01-01` a `2018-12-31`?
+- `Order Date` abarca de `2014-01-03` a `2017-12-30`, mientras que `Ship Date` llega hasta `2018-01-05`.
+- Las funciones de inteligencia temporal en DAX (`SAMEPERIODLASTYEAR`, `TOTALYTD`, `PREVIOUSMONTH`) exigen **años calendario completos y continuos sin huecos**. Cubrir hasta `2018-12-31` garantiza integridad referencial tanto en la relación activa (`Order Date`) como en la inactiva (`Ship Date`).
+- **Configuración en Power BI Desktop:** Marcar `DimDate` como **Tabla de fechas** oficial en `DimDate[Date]`, desactivar *Fecha y hora automáticas* (*Auto Date/Time*) y configurar **Ordenar por columna**:
+  - `DimDate[Month]` → `DimDate[Month Number]`
+  - `DimDate[Month Short]` → `DimDate[Month Number]`
+  - `DimDate[Quarter]` → `DimDate[Quarter Number]`
+  - `DimDate[Year Month]` → `DimDate[Year Month Sort]`
 
-### D. Single-Directional Filtering & Ambiguity Validation
-- All relationships use **Single** cross-filter direction (Dimensions → Fact). Bidirectional filters are intentionally avoided to eliminate ambiguous filter paths and maximize VertiPaq query performance.
-- All foreign keys on `FactSales` (`ProductKey`, `Customer ID`, `GeographyKey`, `Order Date`, `Ship Date`) and technical sort keys (`Row ID`, `Quarter Number`, `Month Number`, `Year Month Sort`) are **hidden from Report View** so report authors and end users filter exclusively through clean dimension attributes.
-- **Hierarchies configured in Model View:**
+### D. Dirección de filtrado única y prevención de ambigüedades
+- Todas las relaciones emplean filtrado **en dirección única** (`Dimensiones → FactSales`). Se evita el filtrado bidireccional para prevenir rutas ambiguas y maximizar el rendimiento del motor VertiPaq.
+- Las claves foráneas en `FactSales` (`ProductKey`, `Customer ID`, `GeographyKey`, `Order Date`, `Ship Date`) y las columnas técnicas de ordenamiento (`Row ID`, `Quarter Number`, `Month Number`, `Year Month Sort`) se **ocultan en la vista de informe** para que el usuario filtre exclusivamente desde las dimensiones.
+- **Jerarquías recomendadas en Vista de Modelo:**
   - `Product Hierarchy` (`DimProduct`): `Category` → `Sub-Category` → `Product Name`
   - `Geography Hierarchy` (`DimGeography`): `Country` → `Region` → `State` → `City` → `Postal Code`
   - `Calendar Hierarchy` (`DimDate`): `Year` → `Quarter` → `Month` → `Date`
 
 ---
 
-## 4. Model Validation Summary
+## 4. Resumen de Validación del Modelo
 
-| Table | Rows | Primary Key | Uniqueness Check | Orphan FKs in `FactSales` |
+| Tabla | Filas | Clave Primaria | Validación de Unicidad | Claves Huérfanas en `FactSales` |
 |---|---:|---|---|---:|
-| `FactSales` | 9,993 | `Row ID` | PASS (9,993 unique) | — |
-| `DimDate` | 1,826 | `Date` | PASS (1,826 unique, contiguous) | 0 (`Order Date` & `Ship Date`) |
-| `DimProduct` | 1,894 | `ProductKey` | PASS (1,894 unique) | 0 |
-| `DimCustomer` | 793 | `Customer ID` | PASS (793 unique) | 0 |
-| `DimGeography` | 632 | `GeographyKey` | PASS (632 unique) | 0 |
+| `FactSales` | 9,993 | `Row ID` | APROBADO (`9,993` únicas) | — |
+| `DimDate` | 1,826 | `Date` | APROBADO (`1,826` continuas) | `0` (`Order Date` y `Ship Date`) |
+| `DimProduct` | 1,894 | `ProductKey` | APROBADO (`1,894` únicas) | `0` |
+| `DimCustomer` | 793 | `Customer ID` | APROBADO (`793` únicas) | `0` |
+| `DimGeography` | 632 | `GeographyKey` | APROBADO (`632` únicas) | `0` |

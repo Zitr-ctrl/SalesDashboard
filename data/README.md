@@ -1,30 +1,30 @@
-# Dataset Information & Data Governance
+# Información del Dataset y Gobernanza de Datos
 
-## Source
+## Fuente
 
-- **Dataset Name:** Sample Superstore (`Sample - Superstore.csv`)
-- **Platform:** Kaggle — [Superstore Dataset Final](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) (originally derived from Tableau's Sample Superstore retail benchmark dataset)
-- **Raw Volume:** 9,994 line-item records × 21 columns (2.29 MB, Windows-1252 encoded)
-- **Cleaned Analytical Volume:** 9,993 line-item records across 5,009 unique orders, 793 customers, and 1,894 unique product records (January 2014 – December 2017 order dates; shipping dates through January 2018)
+- **Nombre del dataset:** Sample Superstore (`Sample - Superstore.csv`)
+- **Plataforma:** Kaggle — [Superstore Dataset Final](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) (derivado del conjunto de referencia comercial *Sample Superstore*)
+- **Volumen original:** `9,994` líneas de producto × `21` columnas (`2.29 MB`, codificación `Windows-1252`)
+- **Volumen analítico limpio:** `9,993` líneas de producto distribuidas en `5,009` pedidos únicos, `793` clientes y `1,894` productos únicos (fechas de pedido enero 2014 – diciembre 2017; fechas de envío hasta enero 2018)
 
-## Data Privacy & Distribution Policy
+## Política de Privacidad y Distribución
 
-- Raw and processed CSV files (`data/raw/` and `data/processed/`) are excluded from Git version control via `.gitignore` to keep the repository lightweight and adhere to data-governance best practices (avoiding redistribution of third-party datasets or customer-like name fields).
-- The dataset uses synthetic/benchmark retail data publicly distributed for educational and analytical portfolio purposes under Kaggle's dataset distribution terms. Please verify licensing terms directly on the Kaggle source page prior to commercial use.
+- Los archivos CSV crudos y procesados (`data/raw/` y `data/processed/`) están excluidos del control de versiones mediante `.gitignore` para mantener el repositorio ligero y cumplir buenas prácticas de gobernanza de datos (evitando redistribuir datasets de terceros o nombres similares a datos personales).
+- El dataset contiene datos sintéticos/de referencia publicados con fines educativos y de portafolio bajo los términos de distribución de Kaggle. Revisa siempre las condiciones de licencia en la página de origen antes de cualquier uso comercial.
 
-## How to Reproduce Locally
+## Cómo Reproducirlo Localmente
 
-1. Download `archive.zip` from Kaggle: https://www.kaggle.com/datasets/vivek468/superstore-dataset-final
-2. Extract `Sample - Superstore.csv` into `data/raw/Sample - Superstore.csv`.
-3. Choose either ETL path (both produce identical Star Schema tables):
-   - **Power BI Desktop (Power Query):** Set the `pDataFilePath` parameter to your local `data/raw/Sample - Superstore.csv` and import the M scripts located in `powerbi/power_query/`.
-   - **Python Reproducible Pipeline:** Run:
+1. Descarga `archive.zip` desde Kaggle: https://www.kaggle.com/datasets/vivek468/superstore-dataset-final
+2. Extrae `Sample - Superstore.csv` en `data/raw/Sample - Superstore.csv`.
+3. Elige cualquiera de los dos caminos ETL (ambos generan tablas Star Schema idénticas):
+   - **Power BI Desktop (Power Query):** Configura el parámetro `pDataFilePath` con la ruta local a `data/raw/Sample - Superstore.csv` e importa los scripts M de `powerbi/power_query/`.
+   - **Pipeline reproducible en Python:** Ejecuta:
      ```bash
      python scripts/etl_and_validate.py
      ```
-     This generates the five validated Star Schema tables in `data/processed/`:
-     - `FactSales.csv` (9,993 rows)
-     - `DimDate.csv` (1,826 rows)
-     - `DimProduct.csv` (1,894 rows)
-     - `DimCustomer.csv` (793 rows)
-     - `DimGeography.csv` (632 rows)
+     Esto genera las cinco tablas validadas del Star Schema en `data/processed/`:
+     - `FactSales.csv` (`9,993` filas)
+     - `DimDate.csv` (`1,826` filas)
+     - `DimProduct.csv` (`1,894` filas)
+     - `DimCustomer.csv` (`793` filas)
+     - `DimGeography.csv` (`632` filas)
