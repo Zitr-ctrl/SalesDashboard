@@ -1,123 +1,123 @@
-# Retail Sales Performance Analysis (Power BI & Business Intelligence)
+# Retail Sales Performance Analysis (Power BI y Business Intelligence)
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-Star%20Schema%20%26%20DAX-F2C811?logo=powerbi&logoColor=black)
 ![Power Query M](https://img.shields.io/badge/ETL-Power%20Query%20(M)-217346)
-![Python Validation](https://img.shields.io/badge/Validation-Python%203%20%2B%20Pandas-3776AB?logo=python&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-0F2942)
+![Python Validation](https://img.shields.io/badge/Validaci%C3%B3n-Python%203%20%2B%20Pandas-3776AB?logo=python&logoColor=white)
+![License: MIT](https://img.shields.io/badge/Licencia-MIT-0F2942)
 
-## Project Overview
+## Descripción General
 
-**Retail Sales Performance Analysis** is an end-to-end Business Intelligence portfolio project evaluating four years of U.S. retail operations (`2014–2017`) from the **Sample Superstore** dataset. Beyond visual reporting, this project demonstrates production-grade BI engineering: rigorous data-quality auditing, locale-safe Power Query (`M`) ETL, a normalized **Star Schema** resolving real-world key collisions, a **25-measure DAX library** independently reconciled in Python, a three-page interactive dashboard specification with Drillthrough analysis, and evidence-backed business recommendations.
-
----
-
-## Business Problem & Analytical Objectives
-
-Between 2014 and 2017, the retailer grew annual revenue by **`+51.50%`** (`$484.0K` → `$733.2K`), yet overall operating profit margin remained constrained at **`12.47%`** (`$286.41K` profit on `$2.30M` sales), with **`18.71%`** of transaction lines generating losses.
-
-### Core Objectives
-- Evaluate historical sales evolution (`YoY`, `MoM`, `YTD`) and seasonal demand peaks.
-- Measure revenue and profitability across categories, sub-categories, and individual products.
-- Isolate loss-making SKUs and high-volume/low-margin traps.
-- Diagnose commercial performance across regions, states, cities, customer segments, and top accounts.
-- Quantify the empirical relationship between discount tiers and profit margins to recommend actionable margin-recovery levers.
-
-Full scope & question-to-visual traceability: [documentation/business_problem.md](documentation/business_problem.md).
+**Retail Sales Performance Analysis** es un proyecto integral de Business Intelligence que analiza cuatro años de operación comercial de una empresa minorista en Estados Unidos (`2014–2017`) a partir del dataset **Sample Superstore**. Más allá de la visualización, el proyecto demuestra buenas prácticas de ingeniería analítica: auditoría de calidad de datos, ETL reproducible en **Power Query (`M`)**, un modelo dimensional **Star Schema** que resuelve colisiones reales de claves, una librería de **25 medidas DAX** conciliadas independientemente en Python, un dashboard ejecutivo de tres páginas con **Drillthrough** y recomendaciones estratégicas respaldadas por evidencia.
 
 ---
 
-## Dataset & Data Dictionary
+## Problema Empresarial y Objetivos del Análisis
 
-- **Source:** [Sample Superstore Dataset (Kaggle)](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final)
-- **Raw Volume:** `9,994` order line items × `21` columns (`Windows-1252` encoded)
-- **Cleaned Analytical Volume:** `9,993` order line items | `5,009` unique orders | `793` customers | `1,894` unique `(Product ID, Product Name)` records | `49` U.S. jurisdictions (`48` contiguous states + DC)
-- **Time Span:** `Order Date` (`2014-01-03` – `2017-12-30`), `Ship Date` (`2014-01-07` – `2018-01-05`)
+Entre 2014 y 2017, la empresa incrementó sus ventas anuales en **`+51.50%`** (`$484.0K` → `$733.2K`), pero su margen operativo global se mantuvo limitado en **`12.47%`** (`$286.41K` de ganancia sobre `$2.30M` en ventas), con un **`18.71%`** de líneas de pedido generando pérdidas.
 
-| Table | Role | Rows | Primary Key | Key Columns |
+### Objetivos Específicos
+- Analizar la evolución histórica y mensual de ventas (`YoY`, `MoM`, `YTD`) y detectar temporadas pico.
+- Evaluar ingresos y rentabilidad por categoría, subcategoría y producto individual.
+- Identificar productos con pérdidas y artículos de alto volumen pero baja/nula rentabilidad.
+- Analizar el rendimiento comercial por región, estado, ciudad, segmento y clientes principales.
+- Cuantificar la relación entre descuentos y rentabilidad para proponer palancas concretas de recuperación de margen.
+
+Alcance completo y matriz de trazabilidad de las 12 preguntas de negocio: [documentation/business_problem.md](documentation/business_problem.md).
+
+---
+
+## Dataset y Diccionario de Datos
+
+- **Fuente:** [Sample Superstore Dataset (Kaggle)](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final)
+- **Volumen original:** `9,994` líneas de producto × `21` columnas (codificación `Windows-1252`)
+- **Volumen analítico limpio:** `9,993` líneas de pedido | `5,009` pedidos únicos | `793` clientes | `1,894` productos únicos `(Product ID, Product Name)` | `49` jurisdicciones de EE.UU. (`48` estados contiguos + DC)
+- **Cobertura temporal:** `Order Date` (`2014-01-03` – `2017-12-30`), `Ship Date` (`2014-01-07` – `2018-01-05`)
+
+| Tabla | Rol | Filas | Clave Primaria | Columnas Principales |
 |---|---|---:|---|---|
-| `FactSales` | Fact Table (Line-Item Grain) | 9,993 | `Row ID` | `Order ID`, `ProductKey`, `Customer ID`, `GeographyKey`, `Order Date`, `Ship Date`, `Sales`, `Quantity`, `Discount`, `Profit` |
-| `DimDate` | Conformed Date Dimension | 1,826 | `Date` | `Date`, `Year`, `Quarter`, `Month`, `Month Number`, `Year Month`, `Year Month Sort` |
-| `DimProduct` | Product Dimension | 1,894 | `ProductKey` | `ProductKey`, `Product ID`, `Product Name`, `Category`, `Sub-Category` |
-| `DimCustomer` | Customer Dimension | 793 | `Customer ID` | `Customer ID`, `Customer Name`, `Segment` |
-| `DimGeography` | Geography Dimension | 632 | `GeographyKey` | `GeographyKey`, `Country`, `Region`, `State`, `City`, `Postal Code` |
+| `FactSales` | Tabla de Hechos (Nivel Línea) | 9,993 | `Row ID` | `Order ID`, `ProductKey`, `Customer ID`, `GeographyKey`, `Order Date`, `Ship Date`, `Sales`, `Quantity`, `Discount`, `Profit` |
+| `DimDate` | Dimensión Calendario | 1,826 | `Date` | `Date`, `Year`, `Quarter`, `Month`, `Month Number`, `Year Month`, `Year Month Sort` |
+| `DimProduct` | Dimensión de Productos | 1,894 | `ProductKey` | `ProductKey`, `Product ID`, `Product Name`, `Category`, `Sub-Category` |
+| `DimCustomer` | Dimensión de Clientes | 793 | `Customer ID` | `Customer ID`, `Customer Name`, `Segment` |
+| `DimGeography` | Dimensión Geográfica | 632 | `GeographyKey` | `GeographyKey`, `Country`, `Region`, `State`, `City`, `Postal Code` |
 
-Complete column-level dictionary: [documentation/data_dictionary.md](documentation/data_dictionary.md) | Data governance: [data/README.md](data/README.md).
-
----
-
-## Tech Stack
-
-- **Power BI Desktop:** Semantic data modeling, DAX analytics, interactive reporting & Drillthrough
-- **Power Query (M):** Parameterized staging-to-star-schema ETL (`powerbi/power_query/*.m`)
-- **DAX:** Dedicated `Measures` table with 25 validated measures (`powerbi/dax/measures.dax`)
-- **JSON Theme:** Corporate visual identity (`powerbi/theme/retail_corporate_theme.json`)
-- **Python (`pandas`, `numpy`):** Independent ETL verification & KPI reconciliation (`scripts/etl_and_validate.py`)
-- **Git & Markdown:** Version control and technical documentation
+Diccionario completo de columnas: [documentation/data_dictionary.md](documentation/data_dictionary.md) | Gobernanza del dataset: [data/README.md](data/README.md).
 
 ---
 
-## ETL Process & Data Quality Engineering
+## Herramientas Tecnológicas
 
-Data profiling uncovered six critical quality/modeling hazards that were resolved explicitly in Power Query (`M`) without distorting analytical integrity:
-
-1. **Encoding Recovery (`cp1252`):** Raw CSV fails UTF-8 decoding (`624` non-ASCII characters including `427` non-breaking spaces `\xa0`). Fixed via `Encoding = 1252` + NBSP/whitespace normalization.
-2. **Locale-Safe Date Parsing:** Enforced `"en-US"` culture on `M/D/YYYY` dates to prevent month/day inversion on non-U.S. desktops (`0` inverted `Ship Date < Order Date` records).
-3. **5-Digit ZIP Code Standardization:** Restored stripped leading zeros on `438` northeastern U.S. rows via `Text.PadStart(..., 5, "0")`.
-4. **Fixed Decimal Currency Precision:** Cast `Sales` and `Profit` to `Currency.Type` to eliminate floating-point drift (e.g., `5.68e-14` vs. `$0.00`).
-5. **Justified Deduplication:** Removed `1` verified exact duplicate (`Row ID = 3407`, identical across all 20 business attributes; `-0.012%` sales impact) while preserving `7` legitimate multi-line `(Order ID, Product ID)` items with distinct quantities/prices.
-6. **Negative Profits & Outliers Retained:** Preserved all `1,870` negative-profit lines (`18.71%`) and legitimate high-ticket B2B transactions for accurate profitability diagnostics.
-
-Detailed ETL log & reconciliation: [documentation/etl_process.md](documentation/etl_process.md).
+- **Power BI Desktop:** Modelado dimensional, medidas DAX, reportes interactivos y Drillthrough.
+- **Power Query (M):** Pipeline ETL parametrizado de Staging a Star Schema (`powerbi/power_query/*.m`).
+- **DAX:** Tabla dedicada `Measures` con 25 medidas validadas (`powerbi/dax/measures.dax`).
+- **Tema JSON Corporativo:** Identidad visual uniforme (`powerbi/theme/retail_corporate_theme.json`).
+- **Python (`pandas`, `numpy`):** Validación independiente del ETL y conciliación de KPIs (`scripts/etl_and_validate.py`).
+- **Git y Markdown:** Control de versiones y documentación técnica.
 
 ---
 
-## Dimensional Data Model (Star Schema)
+## Proceso ETL y Calidad de Datos
 
-The model enforces strict single-directional `1:*` relationships from four conformed dimensions to `FactSales`, resolving two hidden real-world key collisions detected during profiling:
-- **`ProductKey` surrogate key** resolves **`32` `Product ID` collisions** where a single SKU code mapped to two different `Product Name`s.
-- **`GeographyKey` surrogate key** resolves **`1` `Postal Code` collision** (`92024` mapped to both `San Diego` and `Encinitas`, CA).
-- **`DimDate`** spans `2014-01-01` to `2018-12-31` with an **active** relationship to `Order Date` and an **inactive** relationship to `Ship Date`.
+La inspección inicial detectó seis riesgos clave de calidad y modelado, resueltos de forma documentada en Power Query (`M`):
+
+1. **Recuperación de codificación (`cp1252`):** El CSV original falla bajo UTF-8 (`624` caracteres no-ASCII, incluidos `427` espacios de no separación `\xa0`). Se corrigió fijando `Encoding = 1252` y normalizando textos.
+2. **Fechas independientes de configuración regional:** Se aplicó cultura `"en-US"` sobre fechas `M/D/YYYY` para evitar inversiones de día/mes en equipos en español (`0` registros con `Ship Date < Order Date`).
+3. **Estandarización de códigos postales (5 dígitos):** Se restauraron los ceros iniciales perdidos en `438` filas del noreste de EE.UU. mediante `Text.PadStart(..., 5, "0")`.
+4. **Precisión decimal fija (`Currency`):** Se tiparon `Sales` y `Profit` como `Currency.Type` para eliminar residuos de coma flotante (ej. `5.68e-14` frente a `$0.00`).
+5. **Deduplicación justificada:** Se eliminó `1` registro duplicado exacto (`Row ID = 3407`, idéntico en los 20 atributos de negocio; impacto de `-0.012%` en ventas), conservando los `7` pares legítimos `(Order ID, Product ID)` con cantidades y montos distintos.
+6. **Conservación de ganancias negativas y outliers:** Se mantuvieron intactas las `1,870` filas con `Profit < 0` (`18.71%`) y las transacciones B2B de alto valor para un análisis fiel de rentabilidad.
+
+Documentación completa del ETL y conciliación: [documentation/etl_process.md](documentation/etl_process.md).
+
+---
+
+## Modelo de Datos (Star Schema)
+
+El modelo implementa relaciones estrictas de uno a muchos (`1:*`) con filtrado en **dirección única** (`Dimensiones → FactSales`), resolviendo dos colisiones de claves reales encontradas en los datos:
+- **Clave subrogada `ProductKey`:** Resuelve **`32` colisiones de `Product ID`** donde un mismo código SKU correspondía a dos nombres de producto distintos.
+- **Clave subrogada `GeographyKey`:** Resuelve la colisión del código postal **`92024`** (asignado tanto a `San Diego` como a `Encinitas`, California).
+- **`DimDate`:** Cubre `2014-01-01` a `2018-12-31` con relación **activa** hacia `Order Date` e **inactiva** hacia `Ship Date`.
 
 ```mermaid
 erDiagram
-    DimDate ||--o{ FactSales : "Date -> Order Date (Active)"
-    DimDate ||..o{ FactSales : "Date -> Ship Date (Inactive)"
+    DimDate ||--o{ FactSales : "Date -> Order Date (Activa)"
+    DimDate ||..o{ FactSales : "Date -> Ship Date (Inactiva)"
     DimProduct ||--o{ FactSales : "ProductKey"
     DimCustomer ||--o{ FactSales : "Customer ID"
     DimGeography ||--o{ FactSales : "GeographyKey"
 ```
 
-Full schema documentation: [documentation/data_model.md](documentation/data_model.md).
+Documentación detallada del modelo: [documentation/data_model.md](documentation/data_model.md).
 
 ---
 
-## Key KPIs & DAX Measures
+## KPI Desarrollados y Medidas DAX
 
-All 25 measures live in a dedicated `Measures` table grouped into four display folders (`01. Core KPIs`, `02. Time Intelligence`, `03. Product & Customer Analysis`, `04. Profitability & Risk Diagnostics`) and were independently validated in Python:
+Las 25 medidas residen en una tabla dedicada `Measures` agrupada en cuatro carpetas (`01. Core KPIs`, `02. Time Intelligence`, `03. Product & Customer Analysis`, `04. Profitability & Risk Diagnostics`) y fueron validadas independientemente en Python:
 
-| KPI Measure | Validated Value (2014–2017) | Notes |
+| Medida KPI | Valor Validado (2014–2017) | Notas |
 |---|---:|---|
 | `Total Sales` | **$2,296,919.49** | 2017 YoY: `+20.36%` (`$733,215.26`) |
 | `Total Profit` | **$286,409.08** | 2017 YoY: `+14.24%` (`$93,439.27`) |
-| `Profit Margin` | **12.47%** | `29.51%` on `0%` discount lines |
-| `Total Quantity` | **37,871** | Average `3.79` units per line |
+| `Profit Margin` | **12.47%** | `29.51%` en ventas sin descuento (`0%`) |
+| `Total Quantity` | **37,871** | Promedio de `3.79` unidades por línea |
 | `Total Orders` | **5,009** | `DISTINCTCOUNT(FactSales[Order ID])` |
-| `Total Customers` | **793** | `19.5%` (`155`) net unprofitable |
-| `Average Order Value` | **$458.56** | Highest in `Home Office` (`$472.36`) |
-| `Average Discount` | **15.62%** | `14.04%` sales-weighted discount |
+| `Total Customers` | **793** | `19.5%` (`155`) generan pérdida neta |
+| `Average Order Value` | **$458.56** | Mayor en `Home Office` (`$472.36`) |
+| `Average Discount` | **15.62%** | `14.04%` ponderado por ventas |
 
-Full DAX formulas & monthly reconciliation tables: [documentation/dax_measures.md](documentation/dax_measures.md) | Raw DAX script: [powerbi/dax/measures.dax](powerbi/dax/measures.dax).
+Documentación DAX y conciliación temporal: [documentation/dax_measures.md](documentation/dax_measures.md) | Script DAX completo: [powerbi/dax/measures.dax](powerbi/dax/measures.dax).
 
 ---
 
-## Dashboard Visuals
+## Capturas de Pantalla del Dashboard
 
-> *Note: The visuals below are data-driven 16:9 dashboard previews generated directly from the validated Star Schema tables using the exact corporate theme (`powerbi/theme/retail_corporate_theme.json`) and layout specification (`powerbi/dashboard_design_spec.md`). See [powerbi/README.md](powerbi/README.md) to assemble the `.pbix` in Power BI Desktop.*
+> *Nota: Las imágenes siguientes son vistas previas 16:9 generadas directamente con los datos validados del Star Schema respetando el tema corporativo (`powerbi/theme/retail_corporate_theme.json`) y la especificación de diseño (`powerbi/dashboard_design_spec.md`). Consulta [powerbi/README.md](powerbi/README.md) para ensamblar el archivo `.pbix` en Power BI Desktop.*
 
 ### 1. Executive Overview
 ![Executive Overview](screenshots/executive_overview.png)
 
-### 2. Product Performance & Discount Diagnostics
+### 2. Product Performance
 ![Product Performance](screenshots/product_performance.png)
 
 ### 3. Customer & Regional Analysis
@@ -125,45 +125,45 @@ Full DAX formulas & monthly reconciliation tables: [documentation/dax_measures.m
 
 ---
 
-## Key Business Findings
+## Principales Hallazgos
 
-1. **The >20% Discount Profit Cliff (`r = -0.8645`):** Full-price lines (`0%` discount) earn a **`+29.51%`** margin with `0%` loss rate, and `1%–20%` discounts remain profitable (`+11.91%`). Above **`20%`**, `90.2%` of lines (`21%–40%`) and **`100.0%` of lines (`>40%`)** lose money—destroying **`-$135,364.00`** across just `15.78%` of total revenue.
-2. **Furniture's Margin Paradox (`2.49%` vs. `13.34%`):** Furniture accounts for `32.29%` of revenue (`$741.7K`) but only `6.45%` of profit (`$18.5K`). At discounts `≤20%`, Furniture achieves a healthy **`+13.34%`** margin (`+$72.9K`); discounts `>20%` wipe out **`-$54.5K`**, led by `Tables` (`-$17.7K`, `-8.56%` margin) and `Bookcases` (`-$3.5K`).
-3. **High-Volume SKU Traps & Catalog Drag:** `306` of `1,894` SKUs (`16.2%`) accumulate **`-$77,092.02`** in net losses. Even Top-10 revenue items—such as *Cisco TelePresence System EX90* (`$22.6K` sales / `-$1.8K` profit) and *HON 5400 Task Chairs* (`$21.9K` sales / `$0.00` profit)—fail to generate positive returns.
-4. **Severe Geographic Polarization:** `West` (`14.94%` margin) and `East` (`13.49%`) produce `69.81%` of total profit, while `Central` drops to **`7.92%`** due to a `24.0%` average discount. Ten states run at a net loss—led by `Texas` (`-$25.7K`), `Ohio` (`-$17.0K`), `Pennsylvania` (`-$15.6K`), and `Illinois` (`-$12.6K`), all averaging `32.5%–39.0%` discounts.
-5. **Account-Level Profitability Risk:** Although Top-10 customer concentration is low (`6.70%`), the **#1 customer by sales** (*Sean Miller*, `$25,043`) generates a **`-$1,981` net loss**, while `Home Office` delivers the strongest segment margin (`14.05%`) and AOV (`$472.36`).
-6. **Pronounced Q4 Seasonality:** `Q4` captures **`38.23%`** of annual sales (`$878.1K`), and `September + November + December` represent **`42.90%`** of yearly volume. November hits peak revenue (`$352.5K`) but suffers margin compression (`10.06%`) compared to February (`17.23%`).
+1. **Barrera crítica de descuentos `>20%` (`r = -0.8645`):** Las ventas a precio lleno (`0%`) logran un margen de **`+29.51%`** con `0%` de pérdidas, y los descuentos de `1%–20%` siguen siendo rentables (`+11.91%`). Por encima del **`20%`**, el `90.2%` (`21%–40%`) y el **`100.0%` (`>40%`)** de las líneas generan pérdidas, destruyendo **`-$135,364.00`** con solo `15.78%` de la facturación.
+2. **Paradoja de `Furniture` (`2.49%` vs. `13.34%`):** `Furniture` aporta `32.29%` de las ventas (`$741.7K`), pero solo `6.45%` de la ganancia (`$18.5K`). Con descuentos `≤20%` alcanza **`+13.34%`** de margen (`+$72.9K`); los descuentos `>20%` borran **`-$54.5K`**, principalmente en `Tables` (`-$17.7K`, `-8.56%`) y `Bookcases` (`-$3.5K`).
+3. **Trampas de alto volumen y productos deficitarios:** `306` de `1,894` productos (`16.2%`) acumulan pérdidas por **`-$77,092.02`**. Incluso artículos del Top 10 en ventas —como *Cisco TelePresence System EX90* (`$22.6K` ventas / `-$1.8K` ganancia) y *HON 5400 Task Chairs* (`$21.9K` / `$0.00`)— no generan rentabilidad.
+4. **Polarización geográfica:** `West` (`14.94%`) y `East` (`13.49%`) aportan el `69.81%` de la utilidad, mientras `Central` cae a **`7.92%`** debido a un descuento promedio de `24.0%`. Diez estados operan con pérdida neta —liderados por `Texas` (`-$25.7K`), `Ohio` (`-$17.0K`), `Pennsylvania` (`-$15.6K`) e `Illinois` (`-$12.6K`), todos con descuentos promedio entre `32.5%` y `39.0%`.
+5. **Rentabilidad asimétrica de clientes:** Aunque la concentración del Top 10 es baja (`6.70%`), el **cliente #1 en ventas** (*Sean Miller*, `$25,043`) acumula una **pérdida neta de `-$1,981`**, mientras el segmento `Home Office` registra el mejor margen (`14.05%`) y ticket promedio (`$472.36`).
+6. **Estacionalidad concentrada en Q4:** `Q4` concentra el **`38.23%`** de las ventas anuales (`$878.1K`), y `septiembre + noviembre + diciembre` suman el **`42.90%`** del volumen. Noviembre alcanza el pico de ingresos (`$352.5K`), pero sufre compresión de margen (`10.06%`) frente a febrero (`17.23%`).
 
-Complete evidence & strategic recommendations: [documentation/business_insights.md](documentation/business_insights.md).
-
----
-
-## Conclusions
-
-The retailer's primary profitability challenge is **not demand generation—it is discount governance**. Enforcing a **20% discount cap** across standard sales, restructuring pricing on **Tables, Bookcases, and high-ticket Machines**, standardizing regional discount policies in **TX, OH, PA, and IL**, and shifting sales KPIs from revenue-only to **margin-weighted targets** can recover tens of thousands of dollars in annual operating profit without sacrificing core growth momentum.
+Análisis completo con evidencia y recomendaciones: [documentation/business_insights.md](documentation/business_insights.md).
 
 ---
 
-## How to Reproduce This Project
+## Conclusiones
 
-1. **Clone the repository:**
+El principal desafío de rentabilidad de la empresa **no es la demanda, sino la gobernanza de descuentos**. Establecer un **tope de descuento del 20%** para ventas estándar (y `15%` en `Furniture`), revisar precios y surtido en **Tables, Bookcases y Machines de alto ticket**, estandarizar las políticas regionales en **TX, OH, PA e IL**, y alinear incentivos comerciales hacia el **margen neto** permitiría recuperar decenas de miles de dólares en utilidad operativa sin frenar el crecimiento.
+
+---
+
+## Instrucciones para Reproducir el Proyecto
+
+1. **Clonar el repositorio:**
    ```bash
-   git clone https://github.com/<your-username>/retail-sales-performance.git
+   git clone https://github.com/<tu-usuario>/retail-sales-performance.git
    cd retail-sales-performance
    ```
-2. **Download the raw dataset:**
-   Download `Sample - Superstore.csv` from [Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) and place it in `data/raw/Sample - Superstore.csv`.
-3. **Run automated ETL & KPI validation (optional verification):**
+2. **Descargar el dataset original:**
+   Descarga `Sample - Superstore.csv` desde [Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) y guárdalo en `data/raw/Sample - Superstore.csv`.
+3. **Ejecutar el ETL y la validación automática (opcional):**
    ```bash
    python scripts/etl_and_validate.py
    ```
-   Generates the five Star Schema CSVs in `data/processed/` and reconciles every DAX benchmark.
-4. **Build the interactive Power BI report:**
-   Follow the step-by-step instructions in [powerbi/README.md](powerbi/README.md) using the Power Query scripts (`powerbi/power_query/`), DAX library (`powerbi/dax/measures.dax`), corporate theme (`powerbi/theme/retail_corporate_theme.json`), and layout spec (`powerbi/dashboard_design_spec.md`).
+   Genera las cinco tablas limpias del Star Schema en `data/processed/` y concilia cada benchmark de DAX.
+4. **Construir el dashboard interactivo en Power BI Desktop:**
+   Sigue paso a paso la guía de [powerbi/README.md](powerbi/README.md) usando los scripts de Power Query (`powerbi/power_query/`), las medidas DAX (`powerbi/dax/measures.dax`), el tema corporativo (`powerbi/theme/retail_corporate_theme.json`) y la especificación visual (`powerbi/dashboard_design_spec.md`).
 
 ---
 
-## Repository Structure
+## Estructura del Proyecto
 
 ```text
 retail-sales-performance/
@@ -203,6 +203,6 @@ retail-sales-performance/
 └── README.md
 ```
 
-## License
+## Licencia
 
-This project's code, DAX measures, Power Query scripts, and documentation are released under the [MIT License](LICENSE). Dataset rights remain with the original publisher on Kaggle.
+El código, medidas DAX, scripts Power Query y documentación de este proyecto se distribuyen bajo la [Licencia MIT](LICENSE). Los derechos del dataset pertenecen a su fuente original en Kaggle.
