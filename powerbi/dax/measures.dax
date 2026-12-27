@@ -119,22 +119,65 @@ RETURN
 
 Product Ranking =
 IF (
-    HASONEVALUE ( DimProduct[ProductKey] ) || HASONEVALUE ( DimProduct[Product Name] ),
+    HASONEVALUE ( DimProduct[Product Name] ),
     RANKX (
-        ALLSELECTED ( DimProduct[ProductKey], DimProduct[Product Name] ),
+        ALLSELECTED ( DimProduct[Product Name] ),
         [Total Sales],
         ,
         DESC,
         Dense
     )
 )
-// Format: #,##0 | Ranks products dynamically within active slicer selections
+// Format: #,##0 | Ranks products dynamically by Sales within active slicer selections
+
+Product Profit Ranking =
+IF (
+    HASONEVALUE ( DimProduct[Product Name] ),
+    RANKX (
+        ALLSELECTED ( DimProduct[Product Name] ),
+        [Total Profit],
+        ,
+        DESC,
+        Dense
+    )
+)
+// Format: #,##0 | Ranks products dynamically by Profit within active slicer selections
+
+Top 10 Products Sales =
+IF (
+    [Product Ranking] <= 10 && NOT ISBLANK ( [Product Ranking] ),
+    [Total Sales]
+)
+// Format: $#,##0.00 | Dynamic Top 10 products by Sales (used on Page 2)
+
+Top 10 Products Profit =
+IF (
+    [Product Profit Ranking] <= 10 && NOT ISBLANK ( [Product Profit Ranking] ),
+    [Total Profit]
+)
+// Format: $#,##0.00 | Dynamic Top 10 most profitable products (used on Page 2)
+
+Top 10 Loss Products =
+VAR LossRank =
+    IF (
+        HASONEVALUE ( DimProduct[Product Name] ) && [Total Profit] < 0,
+        RANKX (
+            FILTER ( ALLSELECTED ( DimProduct[Product Name] ), [Total Profit] < 0 ),
+            [Total Profit],
+            ,
+            ASC,
+            Dense
+        )
+    )
+RETURN
+    IF ( LossRank <= 10 && NOT ISBLANK ( LossRank ), [Total Profit] )
+// Format: $#,##0.00 | Dynamic Bottom 10 loss-making products (used on Page 2)
 
 Customer Ranking =
 IF (
-    HASONEVALUE ( DimCustomer[Customer ID] ) || HASONEVALUE ( DimCustomer[Customer Name] ),
+    HASONEVALUE ( DimCustomer[Customer Name] ),
     RANKX (
-        ALLSELECTED ( DimCustomer[Customer ID], DimCustomer[Customer Name] ),
+        ALLSELECTED ( DimCustomer[Customer Name] ),
         [Total Sales],
         ,
         DESC,
@@ -142,6 +185,13 @@ IF (
     )
 )
 // Format: #,##0 | Ranks customers dynamically within active slicer selections
+
+Top 10 Customers Sales =
+IF (
+    [Customer Ranking] <= 10 && NOT ISBLANK ( [Customer Ranking] ),
+    [Total Sales]
+)
+// Format: $#,##0.00 | Dynamic Top 10 customers by Sales (used on Page 3)
 
 Sales by Category =
 CALCULATE (

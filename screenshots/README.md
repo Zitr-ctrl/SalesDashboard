@@ -8,6 +8,6 @@ Esta carpeta contiene las vistas previas de las tres páginas principales defini
 
 ## Nota de Generación y Reemplazo
 
-Dado que los archivos binarios `.pbix` requieren Power BI Desktop para renderizarse de forma nativa, estas imágenes PNG (`1280 × 720`) fueron generadas programáticamente a partir de las tablas validadas del Star Schema (`data/processed/*.csv`) respetando exactamente la paleta corporativa (`powerbi/theme/retail_corporate_theme.json`) mediante `scripts/generate_dashboard_previews.py`.
+Estas imágenes PNG (`1280 × 720`) fueron generadas programáticamente a partir de las tablas validadas del Star Schema (`data/processed/*.csv`) respetando exactamente la paleta corporativa (`powerbi/theme/retail_corporate_theme.json`) mediante `scripts/generate_dashboard_previews.py`.
 
-Una vez que ensambles `powerbi/Retail_Sales_Dashboard.pbix` en Power BI Desktop siguiendo `powerbi/README.md`, puedes reemplazar estos archivos por capturas directas de Power BI Desktop conservando los mismos nombres para que `README.md` se actualice automáticamente.
+El reporte interactivo completo ya está listo para abrirse directamente en Power BI Desktop en `powerbi/Retail_Sales_Dashboard.pbip` (con las 49 visualizaciones implementadas). Si deseas, puedes reemplazar estos archivos por capturas tomadas directamente desde Power BI Desktop conservando los mismos nombres para que `README.md` se actualice automáticamente.

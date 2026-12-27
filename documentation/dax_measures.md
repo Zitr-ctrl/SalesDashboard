@@ -1,6 +1,6 @@
 # Documentación y Validación de Medidas DAX
 
-Todas las medidas se centralizan en una tabla independiente llamada **`_Measures`** (se usa el prefijo `_` porque `Measures` es una palabra reservada del motor Analysis Services / Power BI, y además la posiciona al inicio del panel de datos) y se agrupan en cuatro carpetas de visualización (*Display Folders*) para facilitar su mantenimiento. El código completo listo para copiar se encuentra en [measures.dax](../powerbi/dax/measures.dax).
+Todas las **34 medidas DAX** se centralizan en una tabla independiente llamada **`_Measures`** (se usa el prefijo `_` porque `Measures` es una palabra reservada del motor Analysis Services / Power BI, y además la posiciona al inicio del panel de datos) y se agrupan en cuatro carpetas de visualización (*Display Folders*) para facilitar su mantenimiento. El código completo listo para copiar se encuentra en [measures.dax](../powerbi/dax/measures.dax) y ya viene cargado automáticamente en `powerbi/Retail_Sales_Dashboard.pbip`.
 
 ---
 
@@ -61,8 +61,10 @@ Requiere marcar `DimDate` como tabla de fechas oficial sobre `DimDate[Date]`.
 
 | Medida | Patrón DAX | Propósito de Negocio |
 |---|---|---|
-| `Product Ranking` | `RANKX ( ALLSELECTED ( DimProduct[ProductKey], DimProduct[Product Name] ), [Total Sales], , DESC, Dense )` | Ranking dinámico de productos respetando filtros activos; protegido con `HASONEVALUE` para no mostrar rango en la fila de Total. |
-| `Customer Ranking` | `RANKX ( ALLSELECTED ( DimCustomer[Customer ID], DimCustomer[Customer Name] ), [Total Sales], , DESC, Dense )` | Ranking dinámico de clientes para la tabla Top 10 y el Drillthrough. |
+| `Product Ranking` / `Product Profit Ranking` | `RANKX ( ALLSELECTED ( DimProduct[Product Name] ), [Total Sales] / [Total Profit], , DESC, Dense )` | Ranking dinámico de productos por ventas y por ganancias respetando filtros activos; protegido con `HASONEVALUE` para no mostrar rango en totales. |
+| `Top 10 Products Sales` / `Top 10 Products Profit` | `IF ( [Rank] <= 10 && NOT ISBLANK ( [Rank] ), [Measure] )` | Filtra dinámicamente los gráficos Top 10 de la Página 2 sin depender de filtros estáticos. |
+| `Top 10 Loss Products` | `RANKX ( FILTER ( ALLSELECTED ( DimProduct[Product Name] ), [Total Profit] < 0 ), [Total Profit], , ASC, Dense )` | Aísla dinámicamente los 10 productos con mayores pérdidas netas en la Página 2. |
+| `Customer Ranking` / `Top 10 Customers Sales` | `RANKX ( ALLSELECTED ( DimCustomer[Customer Name] ), [Total Sales], , DESC, Dense )` | Ranking dinámico y filtro Top 10 de clientes para la tabla de la Página 3 y el Drillthrough. |
 | `Sales by Category` | `CALCULATE ( [Total Sales], KEEPFILTERS ( VALUES ( DimProduct[Category] ) ) )` | Ventas por categoría (`Technology: $836,154.03`, `Furniture: $741,718.42`, `Office Supplies: $719,047.03`). |
 | `Profit by Category` | `CALCULATE ( [Total Profit], KEEPFILTERS ( VALUES ( DimProduct[Category] ) ) )` | Ganancia por categoría (`Technology: $145,454.95`, `Office Supplies: $122,490.80`, `Furniture: $18,463.33`). |
 | `Sales by Segment` | `CALCULATE ( [Total Sales], KEEPFILTERS ( VALUES ( DimCustomer[Segment] ) ) )` | Ventas por segmento (`Consumer: $1,161,401.34`, `Corporate: $706,146.37`, `Home Office: $429,371.78`). |

@@ -1,14 +1,14 @@
 # Guía de Implementación en Power BI Desktop (`Retail_Sales_Dashboard.pbip` / `.pbix`)
 
-> **Apertura directa recomendada:** Este proyecto incluye el formato oficial **Power BI Project (`Retail_Sales_Dashboard.pbip`)**, que puedes abrir **con doble clic en Power BI Desktop** con todo el modelo Star Schema, los scripts Power Query (M), las 5 relaciones, las 3 jerarquías, el tema corporativo y las **29 medidas DAX** ya configuradas automáticamente.
+> **Apertura directa recomendada:** Este proyecto incluye el formato oficial **Power BI Project (`Retail_Sales_Dashboard.pbip`)**, que puedes abrir **con doble clic en Power BI Desktop** con todo el modelo Star Schema, los scripts Power Query (M), las 5 relaciones, las 3 jerarquías, el tema corporativo, las **34 medidas DAX** y las **49 visualizaciones interactivas** ya construidas en las 5 páginas.
 
 ## Opción A — Abrir Directamente con `.pbip` (Recomendado)
 
 1. Haz doble clic en **`powerbi/Retail_Sales_Dashboard.pbip`** (o ábrelo desde **Power BI Desktop → Archivo → Abrir informe**).
 2. Si moviste la carpeta o clonaste el repositorio en otra PC, ve a **Inicio → Transformar datos → Editar parámetros** y actualiza **`pDataFilePath`** con la ruta local a `data/raw/Sample - Superstore.csv`.
-3. Haz clic en **Actualizar (Refresh)** para cargar los `9,993` registros validados.
-4. Verifica que el tema corporativo, las 5 pestañas (`Executive Overview`, `Product Performance`, `Customer & Regional Analysis`, `Customer Detail`, `Regional Detail`) y la tabla `_Measures` (29 medidas en 4 carpetas; se usa `_Measures` porque `Measures` es palabra reservada en Power BI) estén activos.
-5. Coloca las visualizaciones en cada pestaña siguiendo `powerbi/dashboard_design_spec.md` y guarda una copia compilada mediante **Archivo → Guardar como → `Retail_Sales_Dashboard.pbix`**.
+3. Haz clic en **Actualizar (Refresh)** para cargar los `9,993` registros validados en todas las visualizaciones.
+4. Explora las 3 páginas principales (**Executive Overview**, **Product Performance**, **Customer & Regional Analysis**) y las 2 páginas ocultas de detalle (**Customer Detail**, **Regional Detail**), todas conectadas a las **34 medidas** de la tabla `_Measures`.
+5. *(Opcional)* Si deseas compartir un único archivo binario, guarda una copia mediante **Archivo → Guardar como → `Retail_Sales_Dashboard.pbix`**.
 
 ---
 
@@ -21,15 +21,15 @@ Si prefieres importar los scripts uno por uno, todos los activos fuente están d
 | Archivo / Carpeta | Propósito |
 |---|---|
 | `Retail_Sales_Dashboard.pbip` | **Proyecto Power BI listo para abrir** (apunta a `.SemanticModel` y `.Report`) |
-| `Retail_Sales_Dashboard.SemanticModel/` | Modelo semántico completo (`model.bim` con ETL, Star Schema, relaciones y 29 medidas DAX) |
-| `Retail_Sales_Dashboard.Report/` | Capa de reporte (`report.json` con 5 páginas y tema corporativo registrado) |
+| `Retail_Sales_Dashboard.SemanticModel/` | Modelo semántico completo (`model.bim` con ETL, Star Schema, relaciones y 34 medidas DAX en `_Measures`) |
+| `Retail_Sales_Dashboard.Report/` | Capa de reporte (`report.json` con **49 visualizaciones interactivas** en 5 páginas y tema corporativo) |
 | `power_query/stg_Superstore.m` | Consulta staging ETL (`cp1252`, fechas `en-US`, limpieza de texto, padding ZIP, deduplicación) |
 | `power_query/DimDate.m` | Dimensión calendario continua `2014–2018` |
 | `power_query/DimProduct.m` | Dimensión de productos con clave subrogada `ProductKey` (resuelve 32 colisiones de `Product ID`) |
 | `power_query/DimCustomer.m` | Dimensión de clientes (`Customer ID`) |
 | `power_query/DimGeography.m` | Dimensión geográfica con clave subrogada `GeographyKey` (resuelve colisión del ZIP `92024`) |
 | `power_query/FactSales.m` | Tabla de hechos a nivel de línea de pedido con claves subrogadas y métricas numéricas |
-| `dax/measures.dax` | Librería completa de 29 medidas DAX agrupadas en 4 carpetas |
+| `dax/measures.dax` | Librería completa de 34 medidas DAX agrupadas en 4 carpetas |
 | `theme/retail_corporate_theme.json` | Tema corporativo JSON para Power BI (paleta, tipografía, tarjetas y sombras) |
 | `dashboard_design_spec.md` | Especificación de diseño de las 3 páginas principales y 2 páginas de Drillthrough |
 

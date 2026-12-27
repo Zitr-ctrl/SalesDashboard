@@ -2,6 +2,7 @@
 
 ## 1. Identidad Visual y Estándares de Lienzo
 
+- **Archivo Power BI implementado:** `powerbi/Retail_Sales_Dashboard.pbip` (`49` visualizaciones interactivas preconstruidas en las 5 páginas, generadas de forma reproducible con `scripts/build_pbip.py`).
 - **Dimensiones del lienzo:** `1280 × 720 px` (formato panorámico 16:9 estándar)
 - **Archivo de tema:** `powerbi/theme/retail_corporate_theme.json`
 - **Fondo del lienzo:** Gris frío suave (`#F1F5F9`) con tarjetas blancas limpias (`#FFFFFF`, radio `8px`, borde `1px` `#E2E8F0`)
@@ -56,9 +57,9 @@
 ### Grilla de Visualizaciones
 | Posición | Tipo de visual | Pregunta de negocio | Campos y filtros | Propósito analítico |
 |---|---|---|---|---|
-| Superior Izq. | **Barras horizontales** — *Top 10 productos por ventas* | P5, P6 | Y: `DimProduct[Product Name]` (Top 10 por `[Total Sales]`); X: `[Total Sales]`; Color: `[Profitability Status Color]` | Expone de inmediato productos Top ventas con margen negativo o nulo (*Cisco TelePresence EX90*, *HON 5400 Chairs*). |
-| Superior Centro | **Barras horizontales** — *Top 10 productos por ganancias* | P6 | Y: `DimProduct[Product Name]` (Top 10 por `[Total Profit]`); X: `[Total Profit]` (`#1E8449`) | Destaca los motores de rentabilidad encabezados por *Canon imageCLASS 2200 Copier* (`$25.2K`). |
-| Superior Der. | **Barras horizontales / Tabla** — *Productos con pérdidas* | P7 | Y: `DimProduct[Product Name]` (Bottom 10 por `[Total Profit]`, filtro `[Total Profit] < 0`); Valores: `[Total Profit]`, `[Total Sales]`, `[Average Discount]` | Cuantifica las mayores fugas de valor encabezadas por *Cubify CubeX 3D Printer Double Head* (`-$8,880`). |
+| Superior Izq. | **Barras horizontales** — *Top 10 productos por ventas* | P5, P6 | Y: `DimProduct[Product Name]`; X: `[Top 10 Products Sales]`; Tooltips: `[Total Profit]`, `[Profit Margin]`, `[Average Discount]` | Filtra dinámicamente los 10 productos de mayor facturación respetando segmentadores y expone ítems de margen negativo o nulo (*Cisco TelePresence EX90*, *HON 5400 Chairs*). |
+| Superior Centro | **Barras horizontales** — *Top 10 productos por ganancias* | P6 | Y: `DimProduct[Product Name]`; X: `[Top 10 Products Profit]`; Tooltips: `[Total Sales]`, `[Profit Margin]` | Destaca los motores de rentabilidad encabezados por *Canon imageCLASS 2200 Copier* (`$25.2K`). |
+| Superior Der. | **Barras horizontales** — *Top 10 productos con pérdidas* | P7 | Y: `DimProduct[Product Name]`; X: `[Top 10 Loss Products]`; Tooltips: `[Total Sales]`, `[Average Discount]`, `[Profit Margin]` | Cuantifica dinámicamente las 10 mayores fugas de valor encabezadas por *Cubify CubeX 3D Printer Double Head* (`-$8,880`). |
 | Inferior Izq. | **Matriz / Tabla jerárquica** — *Ventas y rentabilidad por categoría y subcategoría* | P5, P7 | Filas: `Product Hierarchy` (`Category` → `Sub-Category`); Valores: `[Total Sales]`, `[Total Profit]`, `[Profit Margin]`, `[Average Discount]` | Formato condicional resalta `Tables` (`-8.6%`), `Bookcases` (`-3.0%`) y `Supplies` (`-2.5%`). |
 | Inferior Der. | **Gráfico de dispersión** — *Relación Descuentos, Ventas y Rentabilidad* | P11 | Detalles: `DimProduct[Sub-Category]` (o `Product Name`); X: `[Average Discount]`; Y: `[Profit Margin]`; Tamaño: `[Total Sales]`; Leyenda: `DimProduct[Category]` | Línea vertical de referencia en **20% de descuento** + horizontal en **0% margen** mostrando la zona de pérdida `>20%`. |
 
@@ -74,10 +75,10 @@
 ### Grilla de Visualizaciones
 | Posición | Tipo de visual | Pregunta de negocio | Campos y configuración | Propósito analítico |
 |---|---|---|---|---|
-| Superior Izq. | **Mapa coroplético / de burbujas (EE.UU.)** — *Distribución geográfica de ventas y margen* | P8 | Ubicación: `DimGeography[State]`; Tamaño: `[Total Sales]`; Color: `[Profit Margin]` (`#C0392B` → `#E2E8F0` → `#1E8449`) | Muestra contraste entre focos rentables (CA, NY, WA) y focos deficitarios (TX, OH, PA, IL). |
+| Superior Izq. | **Mapa de burbujas (EE.UU.)** — *Distribución geográfica de ventas por estado* | P8 | Ubicación: `DimGeography[State]`; Leyenda: `DimGeography[Region]`; Tamaño: `[Total Sales]`; Tooltips: `[Total Profit]`, `[Profit Margin]`, `[Average Discount]` | Muestra la distribución territorial y el contraste entre mercados líderes y deficitarios. |
 | Superior Centro | **Columnas agrupadas** — *Ganancias por región* | P8 | X: `DimGeography[Region]`; Y: `[Total Profit]`; Tooltip: `[Total Sales]`, `[Profit Margin]`, `[Average Discount]` | Evidencia liderazgo de `West` (`$108.4K`) y `East` (`$91.5K`) frente a `Central` (`$39.7K`). |
-| Superior Der. | **Barras horizontales** — *Ventas y pedidos por segmento* | P9 | Y: `DimCustomer[Segment]`; Valores: `[Sales by Segment]`, `[Total Orders]`, `[Profit Margin]` | Contrasta volumen (`Consumer`) frente a rentabilidad superior (`Home Office`, `14.0%`). |
-| Inferior Izq. | **Tabla interactiva** — *Top 10 clientes por ventas (con alerta de ganancia)* | P10 | Filas: `DimCustomer[Customer Name]`, `Segment` (Top 10 por `[Total Sales]`); Columnas: `[Customer Ranking]`, `[Total Orders]`, `[Total Sales]`, `[Total Profit]`, `[Profit Margin]` | Resalta que el cliente `#1` en ventas (`Sean Miller`, `$25,043`) genera pérdida neta (`-$1,981`). **Clic derecho → Drillthrough → Customer Detail.** |
+| Superior Der. | **Barras horizontales** — *Pedidos por segmento* | P9 | Y: `DimCustomer[Segment]`; X: `[Total Orders]`; Tooltips: `[Sales by Segment]`, `[Profit Margin]`, `[Average Order Value]` | Contrasta volumen de pedidos (`Consumer`) frente a mayor margen y AOV (`Home Office`, `14.0%`). |
+| Inferior Izq. | **Tabla interactiva** — *Top 10 clientes por ventas (con rentabilidad)* | P10 | Columnas: `[Customer Ranking]`, `DimCustomer[Customer Name]`, `Segment`, `[Total Orders]`, `[Top 10 Customers Sales]`, `[Total Profit]`, `[Profit Margin]` | Filtra dinámicamente el Top 10 de clientes y evidencia que el cliente `#1` en ventas (`Sean Miller`, `$25,043`) genera pérdida neta (`-$1,981`). |
 | Inferior Der. | **Matriz con exploración (Drill-down)** — *Ventas y ganancias por estado y ciudad* | P8 | Filas: `DimGeography[State]` → `DimGeography[City]`; Valores: `[Total Sales]`, `[Total Profit]`, `[Profit Margin]`, `[Average Discount]` | Contrasta ciudades rentables (`NYC`, `Seattle`, `LA`) con ciudades deficitarias (`Philadelphia`, `Houston`, `Chicago`). **Clic derecho → Drillthrough → Regional Detail.** |
 
 ---

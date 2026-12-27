@@ -7,7 +7,7 @@
 
 ## Descripción General
 
-**Retail Sales Performance Analysis** es un proyecto integral de Business Intelligence que analiza cuatro años de operación comercial de una empresa minorista en Estados Unidos (`2014–2017`) a partir del dataset **Sample Superstore**. Más allá de la visualización, el proyecto demuestra buenas prácticas de ingeniería analítica: auditoría de calidad de datos, ETL reproducible en **Power Query (`M`)**, un modelo dimensional **Star Schema** que resuelve colisiones reales de claves, una librería de **25 medidas DAX** conciliadas independientemente en Python, un dashboard ejecutivo de tres páginas con **Drillthrough** y recomendaciones estratégicas respaldadas por evidencia.
+**Retail Sales Performance Analysis** es un proyecto integral de Business Intelligence que analiza cuatro años de operación comercial de una empresa minorista en Estados Unidos (`2014–2017`) a partir del dataset **Sample Superstore**. Más allá de la visualización, el proyecto demuestra buenas prácticas de ingeniería analítica: auditoría de calidad de datos, ETL reproducible en **Power Query (`M`)**, un modelo dimensional **Star Schema** que resuelve colisiones reales de claves, una librería de **34 medidas DAX** conciliadas independientemente en Python, un **Power BI Project (`.pbip`)** listo para abrir con **49 visualizaciones interactivas** en 3 páginas principales + 2 páginas de detalle y recomendaciones estratégicas respaldadas por evidencia.
 
 ---
 
@@ -47,9 +47,9 @@ Diccionario completo de columnas: [documentation/data_dictionary.md](documentati
 
 ## Herramientas Tecnológicas
 
-- **Power BI Desktop:** Modelado dimensional, medidas DAX, reportes interactivos y Drillthrough.
+- **Power BI Desktop (`.pbip`):** Modelado dimensional, medidas DAX y reporte interactivo completo (49 visuales en 5 páginas).
 - **Power Query (M):** Pipeline ETL parametrizado de Staging a Star Schema (`powerbi/power_query/*.m`).
-- **DAX:** Tabla dedicada `_Measures` con 29 medidas validadas (`powerbi/dax/measures.dax`).
+- **DAX:** Tabla dedicada `_Measures` con 34 medidas validadas (`powerbi/dax/measures.dax`).
 - **Tema JSON Corporativo:** Identidad visual uniforme (`powerbi/theme/retail_corporate_theme.json`).
 - **Python (`pandas`, `numpy`):** Validación independiente del ETL y conciliación de KPIs (`scripts/etl_and_validate.py`).
 - **Git y Markdown:** Control de versiones y documentación técnica.
@@ -93,7 +93,7 @@ Documentación detallada del modelo: [documentation/data_model.md](documentation
 
 ## KPI Desarrollados y Medidas DAX
 
-Las 29 medidas residen en una tabla dedicada `_Measures` agrupada en cuatro carpetas (`01. Core KPIs`, `02. Time Intelligence`, `03. Product & Customer Analysis`, `04. Profitability & Risk Diagnostics`) y fueron validadas independientemente en Python:
+Las 34 medidas residen en una tabla dedicada `_Measures` (se usa prefijo `_` porque `Measures` es palabra reservada en Analysis Services) agrupada en cuatro carpetas (`01. Core KPIs`, `02. Time Intelligence`, `03. Product & Customer Analysis`, `04. Profitability & Risk Diagnostics`) y fueron validadas independientemente en Python:
 
 | Medida KPI | Valor Validado (2014–2017) | Notas |
 |---|---:|---|
@@ -112,7 +112,7 @@ Documentación DAX y conciliación temporal: [documentation/dax_measures.md](doc
 
 ## Capturas de Pantalla del Dashboard
 
-> *Nota: Las imágenes siguientes son vistas previas 16:9 generadas directamente con los datos validados del Star Schema respetando el tema corporativo (`powerbi/theme/retail_corporate_theme.json`) y la especificación de diseño (`powerbi/dashboard_design_spec.md`). Consulta [powerbi/README.md](powerbi/README.md) para ensamblar el archivo `.pbix` en Power BI Desktop.*
+> *Nota: El reporte interactivo completo (49 visuales en 5 páginas) está listo para abrirse directamente en Power BI Desktop mediante [powerbi/Retail_Sales_Dashboard.pbip](powerbi/Retail_Sales_Dashboard.pbip). Las imágenes siguientes corresponden a vistas previas 16:9 generadas directamente desde el Star Schema validado respetando el tema corporativo (`powerbi/theme/retail_corporate_theme.json`). Consulta [powerbi/README.md](powerbi/README.md) para más detalles.*
 
 ### 1. Executive Overview
 ![Executive Overview](screenshots/executive_overview.png)
@@ -158,8 +158,8 @@ El principal desafío de rentabilidad de la empresa **no es la demanda, sino la 
    python scripts/etl_and_validate.py
    ```
    Genera las cinco tablas limpias del Star Schema en `data/processed/` y concilia cada benchmark de DAX.
-4. **Abrir el proyecto en Power BI Desktop:**
-   Abre directamente `powerbi/Retail_Sales_Dashboard.pbip` en Power BI Desktop (incluye todo el ETL en Power Query, el Star Schema, las relaciones, el tema corporativo y las 29 medidas DAX listas), actualiza el parámetro `pDataFilePath` si cambiaste de ruta, presiona **Actualizar** y consulta [powerbi/README.md](powerbi/README.md) y `powerbi/dashboard_design_spec.md` para completar las visualizaciones o exportar a `.pbix`.
+4. **Abrir el dashboard interactivo en Power BI Desktop:**
+   Abre directamente `powerbi/Retail_Sales_Dashboard.pbip` en Power BI Desktop (incluye todo el ETL en Power Query, el Star Schema, las 5 relaciones, el tema corporativo, las 34 medidas DAX y las 49 visualizaciones interactivas), actualiza el parámetro `pDataFilePath` si cambiaste de ruta y haz clic en **Actualizar (Refresh)**. Consulta [powerbi/README.md](powerbi/README.md) para instrucciones detalladas o para exportar a `.pbix`.
 
 ---
 
@@ -194,8 +194,10 @@ retail-sales-performance/
 │   ├── dax_measures.md
 │   └── business_insights.md
 ├── scripts/
+│   ├── build_pbip.py
 │   ├── etl_and_validate.py
-│   └── generate_dashboard_previews.py
+│   ├── generate_dashboard_previews.py
+│   └── render_previews.ps1
 ├── screenshots/
 │   ├── README.md
 │   ├── executive_overview.png
