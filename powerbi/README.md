@@ -1,18 +1,35 @@
-# Guía de Implementación en Power BI Desktop (`Retail_Sales_Dashboard.pbix`)
+# Guía de Implementación en Power BI Desktop (`Retail_Sales_Dashboard.pbip` / `.pbix`)
 
-> **Nota de transparencia:** Un archivo binario `.pbix` no puede compilarse de forma confiable fuera de Power BI Desktop. En lugar de simular un `.pbix`, esta carpeta reúne **todos los activos productivos listos para importar** (scripts Power Query M, librería de medidas DAX, tema corporativo JSON y especificación detallada de diseño) para que ensambles el archivo exacto en Power BI Desktop en ~15 minutos.
+> **Apertura directa recomendada:** Este proyecto incluye el formato oficial **Power BI Project (`Retail_Sales_Dashboard.pbip`)**, que puedes abrir **con doble clic en Power BI Desktop** con todo el modelo Star Schema, los scripts Power Query (M), las 5 relaciones, las 3 jerarquías, el tema corporativo y las **29 medidas DAX** ya configuradas automáticamente.
+
+## Opción A — Abrir Directamente con `.pbip` (Recomendado)
+
+1. Haz doble clic en **`powerbi/Retail_Sales_Dashboard.pbip`** (o ábrelo desde **Power BI Desktop → Archivo → Abrir informe**).
+2. Si moviste la carpeta o clonaste el repositorio en otra PC, ve a **Inicio → Transformar datos → Editar parámetros** y actualiza **`pDataFilePath`** con la ruta local a `data/raw/Sample - Superstore.csv`.
+3. Haz clic en **Actualizar (Refresh)** para cargar los `9,993` registros validados.
+4. Verifica que el tema corporativo, las 5 pestañas (`Executive Overview`, `Product Performance`, `Customer & Regional Analysis`, `Customer Detail`, `Regional Detail`) y la tabla `Measures` (29 medidas en 4 carpetas) estén activos.
+5. Coloca las visualizaciones en cada pestaña siguiendo `powerbi/dashboard_design_spec.md` y guarda una copia compilada mediante **Archivo → Guardar como → `Retail_Sales_Dashboard.pbix`**.
+
+---
+
+## Opción B — Ensamblado Manual desde Cero
+
+Si prefieres importar los scripts uno por uno, todos los activos fuente están disponibles de forma modular:
 
 ## Activos Incluidos
 
 | Archivo / Carpeta | Propósito |
 |---|---|
+| `Retail_Sales_Dashboard.pbip` | **Proyecto Power BI listo para abrir** (apunta a `.SemanticModel` y `.Report`) |
+| `Retail_Sales_Dashboard.SemanticModel/` | Modelo semántico completo (`model.bim` con ETL, Star Schema, relaciones y 29 medidas DAX) |
+| `Retail_Sales_Dashboard.Report/` | Capa de reporte (`report.json` con 5 páginas y tema corporativo registrado) |
 | `power_query/stg_Superstore.m` | Consulta staging ETL (`cp1252`, fechas `en-US`, limpieza de texto, padding ZIP, deduplicación) |
 | `power_query/DimDate.m` | Dimensión calendario continua `2014–2018` |
 | `power_query/DimProduct.m` | Dimensión de productos con clave subrogada `ProductKey` (resuelve 32 colisiones de `Product ID`) |
 | `power_query/DimCustomer.m` | Dimensión de clientes (`Customer ID`) |
 | `power_query/DimGeography.m` | Dimensión geográfica con clave subrogada `GeographyKey` (resuelve colisión del ZIP `92024`) |
 | `power_query/FactSales.m` | Tabla de hechos a nivel de línea de pedido con claves subrogadas y métricas numéricas |
-| `dax/measures.dax` | Librería completa de 25 medidas DAX agrupadas en 4 carpetas |
+| `dax/measures.dax` | Librería completa de 29 medidas DAX agrupadas en 4 carpetas |
 | `theme/retail_corporate_theme.json` | Tema corporativo JSON para Power BI (paleta, tipografía, tarjetas y sombras) |
 | `dashboard_design_spec.md` | Especificación de diseño de las 3 páginas principales y 2 páginas de Drillthrough |
 

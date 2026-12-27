@@ -158,8 +158,8 @@ El principal desafío de rentabilidad de la empresa **no es la demanda, sino la 
    python scripts/etl_and_validate.py
    ```
    Genera las cinco tablas limpias del Star Schema en `data/processed/` y concilia cada benchmark de DAX.
-4. **Construir el dashboard interactivo en Power BI Desktop:**
-   Sigue paso a paso la guía de [powerbi/README.md](powerbi/README.md) usando los scripts de Power Query (`powerbi/power_query/`), las medidas DAX (`powerbi/dax/measures.dax`), el tema corporativo (`powerbi/theme/retail_corporate_theme.json`) y la especificación visual (`powerbi/dashboard_design_spec.md`).
+4. **Abrir el proyecto en Power BI Desktop:**
+   Abre directamente `powerbi/Retail_Sales_Dashboard.pbip` en Power BI Desktop (incluye todo el ETL en Power Query, el Star Schema, las relaciones, el tema corporativo y las 29 medidas DAX listas), actualiza el parámetro `pDataFilePath` si cambiaste de ruta, presiona **Actualizar** y consulta [powerbi/README.md](powerbi/README.md) y `powerbi/dashboard_design_spec.md` para completar las visualizaciones o exportar a `.pbix`.
 
 ---
 
@@ -170,6 +170,9 @@ retail-sales-performance/
 ├── data/
 │   └── README.md
 ├── powerbi/
+│   ├── Retail_Sales_Dashboard.pbip
+│   ├── Retail_Sales_Dashboard.SemanticModel/
+│   ├── Retail_Sales_Dashboard.Report/
 │   ├── README.md
 │   ├── dashboard_design_spec.md
 │   ├── power_query/

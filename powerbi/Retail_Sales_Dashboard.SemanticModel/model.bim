@@ -1,0 +1,1180 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"pDataFilePath\", \"stg_Superstore\", \"DimDate\", \"DimProduct\", \"DimCustomer\", \"DimGeography\", \"FactSales\", \"Measures\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "pDataFilePath",
+        "kind": "m",
+        "expression": "\"C:\\\\Users\\\\ajosu\\\\Desktop\\\\Proyectos\\\\Análisis de Datos\\\\Dashboard de Ventas\\\\retail-sales-performance\\\\data\\\\raw\\\\Sample - Superstore.csv\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "lineageTag": "a0dddc50-09f1-57c3-9ed0-4454c5dd20c7"
+      },
+      {
+        "name": "stg_Superstore",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    // 1. EXTRACT: Explicit Windows-1252 (cp1252) encoding prevents mojibake on 624 non-ASCII chars",
+          "    Source = Csv.Document(",
+          "        File.Contents(pDataFilePath),",
+          "        [",
+          "            Delimiter = \",\",",
+          "            Columns = 21,",
+          "            Encoding = 1252,",
+          "            QuoteStyle = QuoteStyle.Csv",
+          "        ]",
+          "    ),",
+          "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+          "",
+          "    // 2. DATA TYPES (Locale-safe \"en-US\" for M/D/YYYY dates and \".\" decimal separator)",
+          "    // Postal Code is intentionally kept as Text to preserve leading zeros.",
+          "    // Sales and Profit use Currency.Type (Fixed Decimal, 4 decimal places) to avoid floating-point drift.",
+          "    TypedColumns = Table.TransformColumnTypes(",
+          "        PromotedHeaders,",
+          "        {",
+          "            {\"Row ID\", Int64.Type},",
+          "            {\"Order ID\", type text},",
+          "            {\"Order Date\", type date},",
+          "            {\"Ship Date\", type date},",
+          "            {\"Ship Mode\", type text},",
+          "            {\"Customer ID\", type text},",
+          "            {\"Customer Name\", type text},",
+          "            {\"Segment\", type text},",
+          "            {\"Country\", type text},",
+          "            {\"City\", type text},",
+          "            {\"State\", type text},",
+          "            {\"Postal Code\", type text},",
+          "            {\"Region\", type text},",
+          "            {\"Product ID\", type text},",
+          "            {\"Category\", type text},",
+          "            {\"Sub-Category\", type text},",
+          "            {\"Product Name\", type text},",
+          "            {\"Sales\", Currency.Type},",
+          "            {\"Quantity\", Int64.Type},",
+          "            {\"Discount\", type number},",
+          "            {\"Profit\", Currency.Type}",
+          "        },",
+          "        \"en-US\"",
+          "    ),",
+          "",
+          "    // 3. TEXT NORMALIZATION: Replace non-breaking spaces (U+00A0), collapse whitespace, and trim",
+          "    CleanTextFn = (txt as nullable text) as nullable text =>",
+          "        if txt = null then null",
+          "        else",
+          "            let",
+          "                NoNbsp = Text.Replace(txt, Character.FromNumber(160), \" \"),",
+          "                Trimmed = Text.Trim(NoNbsp),",
+          "                Collapsed = Text.Combine(List.Select(Text.Split(Trimmed, \" \"), each _ <> \"\"), \" \")",
+          "            in",
+          "                Collapsed,",
+          "",
+          "    TextColumns = {",
+          "        \"Order ID\", \"Ship Mode\", \"Customer ID\", \"Customer Name\", \"Segment\",",
+          "        \"Country\", \"City\", \"State\", \"Postal Code\", \"Region\",",
+          "        \"Product ID\", \"Category\", \"Sub-Category\", \"Product Name\"",
+          "    },",
+          "    CleanedText = Table.TransformColumns(",
+          "        TypedColumns,",
+          "        List.Transform(TextColumns, each {_, CleanTextFn, type text})",
+          "    ),",
+          "",
+          "    // 4. POSTAL CODE STANDARDIZATION: Pad 4-digit northeastern US ZIP codes with leading zero (438 rows)",
+          "    PaddedPostalCode = Table.TransformColumns(",
+          "        CleanedText,",
+          "        {{\"Postal Code\", each Text.PadStart(_, 5, \"0\"), type text}}",
+          "    ),",
+          "",
+          "    // 5. DEDUPLICATION: Remove 1 exact duplicate business record excluding Row ID (Row ID 3407)",
+          "    // Preserves the 7 legitimate same-(Order ID, Product ID) multi-line items with distinct quantities/sales",
+          "    BusinessKeyColumns = List.RemoveItems(Table.ColumnNames(PaddedPostalCode), {\"Row ID\"}),",
+          "    Deduplicated = Table.Distinct(PaddedPostalCode, BusinessKeyColumns),",
+          "",
+          "    // 6. DERIVED OPERATIONAL ATTRIBUTE: Shipping Days (validated >= 0 across all 9,993 rows)",
+          "    AddedShippingDays = Table.AddColumn(",
+          "        Deduplicated,",
+          "        \"Shipping Days\",",
+          "        each Duration.Days([Ship Date] - [Order Date]),",
+          "        Int64.Type",
+          "    )",
+          "in",
+          "    AddedShippingDays"
+        ],
+        "lineageTag": "5c1de6d0-767a-548c-875a-1eedb2e0fcc7"
+      }
+    ],
+    "tables": [
+      {
+        "name": "FactSales",
+        "lineageTag": "00674288-3587-583a-94a4-095ba71e8caf",
+        "columns": [
+          {
+            "name": "Row ID",
+            "dataType": "int64",
+            "sourceColumn": "Row ID",
+            "lineageTag": "593de02d-70b5-5e72-a73d-54a166d0e292",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Order ID",
+            "dataType": "string",
+            "sourceColumn": "Order ID",
+            "lineageTag": "2430ac6a-60c4-50c8-8b97-ae66530daee0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "lineageTag": "2556bc57-2149-56f6-9b97-89bfccd3c7ab",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "sourceColumn": "Product ID",
+            "lineageTag": "9f6ec60f-e613-514c-a5ba-6814e5ad1d31",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer ID",
+            "dataType": "string",
+            "sourceColumn": "Customer ID",
+            "lineageTag": "86b91f0c-0b76-5f42-9874-16c6500778b1",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "GeographyKey",
+            "dataType": "int64",
+            "sourceColumn": "GeographyKey",
+            "lineageTag": "1f424caa-4939-5148-aefa-095799385481",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Order Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Order Date",
+            "lineageTag": "d18aa05b-87fa-5ab4-9040-629d58518c39",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "isHidden": true
+          },
+          {
+            "name": "Ship Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Ship Date",
+            "lineageTag": "28e4219d-8a82-5ead-b74f-8b37ed32f376",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "isHidden": true
+          },
+          {
+            "name": "Ship Mode",
+            "dataType": "string",
+            "sourceColumn": "Ship Mode",
+            "lineageTag": "776f4bc5-9e40-52d0-830f-aca111bb79ea",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Shipping Days",
+            "dataType": "int64",
+            "sourceColumn": "Shipping Days",
+            "lineageTag": "fe084d85-e5bb-5d7a-84ea-a03888b72c93",
+            "summarizeBy": "average",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Sales",
+            "dataType": "decimal",
+            "sourceColumn": "Sales",
+            "lineageTag": "6b7c55b6-2704-5270-ad44-2dfeb0f1d645",
+            "summarizeBy": "sum",
+            "formatString": "$#,0.00;($#,0.00);$0.00"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "lineageTag": "bb0d1f69-2ba3-53c3-83c2-acdd329a2ea5",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Discount",
+            "dataType": "double",
+            "sourceColumn": "Discount",
+            "lineageTag": "fe5b1454-56a1-5e84-ad93-a30c825d3631",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Profit",
+            "dataType": "decimal",
+            "sourceColumn": "Profit",
+            "lineageTag": "399f8e6f-93fe-51ef-b69b-0b76ab68aa91",
+            "summarizeBy": "sum",
+            "formatString": "$#,0.00;($#,0.00);$0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactSales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = stg_Superstore,",
+                "",
+                "    // Join ProductKey from DimProduct on composite natural key (Product ID, Product Name)",
+                "    MergedProduct = Table.NestedJoin(",
+                "        Source,",
+                "        {\"Product ID\", \"Product Name\"},",
+                "        DimProduct,",
+                "        {\"Product ID\", \"Product Name\"},",
+                "        \"DimProduct\",",
+                "        JoinKind.LeftOuter",
+                "    ),",
+                "    ExpandedProduct = Table.ExpandTableColumn(MergedProduct, \"DimProduct\", {\"ProductKey\"}, {\"ProductKey\"}),",
+                "",
+                "    // Join GeographyKey from DimGeography on composite geographic key",
+                "    MergedGeo = Table.NestedJoin(",
+                "        ExpandedProduct,",
+                "        {\"Country\", \"Region\", \"State\", \"City\", \"Postal Code\"},",
+                "        DimGeography,",
+                "        {\"Country\", \"Region\", \"State\", \"City\", \"Postal Code\"},",
+                "        \"DimGeography\",",
+                "        JoinKind.LeftOuter",
+                "    ),",
+                "    ExpandedGeo = Table.ExpandTableColumn(MergedGeo, \"DimGeography\", {\"GeographyKey\"}, {\"GeographyKey\"}),",
+                "",
+                "    // Select only fact keys, degenerate order dimensions, dates, and numeric measures",
+                "    FinalFact = Table.SelectColumns(",
+                "        ExpandedGeo,",
+                "        {",
+                "            \"Row ID\",",
+                "            \"Order ID\",",
+                "            \"ProductKey\",",
+                "            \"Product ID\",",
+                "            \"Customer ID\",",
+                "            \"GeographyKey\",",
+                "            \"Order Date\",",
+                "            \"Ship Date\",",
+                "            \"Ship Mode\",",
+                "            \"Shipping Days\",",
+                "            \"Sales\",",
+                "            \"Quantity\",",
+                "            \"Discount\",",
+                "            \"Profit\"",
+                "        }",
+                "    )",
+                "in",
+                "    FinalFact"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "dataCategory": "Time",
+        "lineageTag": "830a7023-2559-50fb-a4da-554de2ffaa30",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "lineageTag": "ca283a52-deb4-5b99-8df5-5c367144fc95",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "lineageTag": "6d840bf8-beaa-5d4b-9d3c-49ee07f85d25",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "lineageTag": "fb9e8a0c-28cb-52a3-a553-3bf8cc5f89e1",
+            "summarizeBy": "none",
+            "sortByColumn": "Quarter Number"
+          },
+          {
+            "name": "Quarter Number",
+            "dataType": "int64",
+            "sourceColumn": "Quarter Number",
+            "lineageTag": "2cff6968-5b10-5d6d-9eb3-06034996e6ea",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "lineageTag": "a72f5a13-8dea-5fa7-a27d-a84d58d75ef1",
+            "summarizeBy": "none",
+            "sortByColumn": "Month Number"
+          },
+          {
+            "name": "Month Short",
+            "dataType": "string",
+            "sourceColumn": "Month Short",
+            "lineageTag": "d1199bdc-68ad-5732-a05c-a3cdbd0a7d08",
+            "summarizeBy": "none",
+            "sortByColumn": "Month Number"
+          },
+          {
+            "name": "Month Number",
+            "dataType": "int64",
+            "sourceColumn": "Month Number",
+            "lineageTag": "298d6226-1cb6-5d55-be4d-16841957702d",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Year Month",
+            "dataType": "string",
+            "sourceColumn": "Year Month",
+            "lineageTag": "0c6e9619-8ff3-5bf5-a67b-13dd14374e7e",
+            "summarizeBy": "none",
+            "sortByColumn": "Year Month Sort"
+          },
+          {
+            "name": "Year Month Sort",
+            "dataType": "int64",
+            "sourceColumn": "Year Month Sort",
+            "lineageTag": "33afa333-ffb2-5c13-8256-d3d687058633",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar Hierarchy",
+            "lineageTag": "4ef1cc72-2d00-5e0b-a48c-c217900c97c8",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "Year",
+                "lineageTag": "4de9f3df-ebb2-5754-8f2e-c8a1f7a876d8"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 1,
+                "column": "Quarter",
+                "lineageTag": "1863a286-bc5e-5fd3-93b0-f73edbfa543f"
+              },
+              {
+                "name": "Month",
+                "ordinal": 2,
+                "column": "Month",
+                "lineageTag": "894e6672-1ec4-5d6b-9fe1-00280f767ef3"
+              },
+              {
+                "name": "Date",
+                "ordinal": 3,
+                "column": "Date",
+                "lineageTag": "ca30f557-ab69-5233-a498-1236d9129767"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    MinOrderYear = Date.Year(List.Min(stg_Superstore[Order Date])),",
+                "    MaxShipYear  = Date.Year(List.Max(stg_Superstore[Ship Date])),",
+                "    StartDate    = #date(MinOrderYear, 1, 1),",
+                "    EndDate      = #date(MaxShipYear, 12, 31),",
+                "    DayCount     = Duration.Days(EndDate - StartDate) + 1,",
+                "",
+                "    DateList     = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),",
+                "    DateTable    = Table.FromList(DateList, Splitter.SplitByNothing(), {\"Date\"}, null, ExtraValues.Error),",
+                "    TypedDate    = Table.TransformColumnTypes(DateTable, {{\"Date\", type date}}),",
+                "",
+                "    AddYear          = Table.AddColumn(TypedDate, \"Year\", each Date.Year([Date]), Int64.Type),",
+                "    AddQuarterNum    = Table.AddColumn(AddYear, \"Quarter Number\", each Date.QuarterOfYear([Date]), Int64.Type),",
+                "    AddQuarter       = Table.AddColumn(AddQuarterNum, \"Quarter\", each \"Q\" & Number.ToText([Quarter Number]), type text),",
+                "    AddMonthNum      = Table.AddColumn(AddQuarter, \"Month Number\", each Date.Month([Date]), Int64.Type),",
+                "    AddMonth         = Table.AddColumn(AddMonthNum, \"Month\", each Date.MonthName([Date], \"en-US\"), type text),",
+                "    AddMonthShort    = Table.AddColumn(AddMonth, \"Month Short\", each Text.Start([Month], 3), type text),",
+                "    AddYearMonth     = Table.AddColumn(AddMonthShort, \"Year Month\", each Date.ToText([Date], \"yyyy-MM\"), type text),",
+                "    AddYearMonthSort = Table.AddColumn(AddYearMonth, \"Year Month Sort\", each [Year] * 100 + [Month Number], Int64.Type),",
+                "",
+                "    Reordered = Table.ReorderColumns(",
+                "        AddYearMonthSort,",
+                "        {\"Date\", \"Year\", \"Quarter\", \"Quarter Number\", \"Month\", \"Month Short\", \"Month Number\", \"Year Month\", \"Year Month Sort\"}",
+                "    )",
+                "in",
+                "    Reordered"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimProduct",
+        "lineageTag": "65f39883-585b-572a-81b7-952187a6da3b",
+        "columns": [
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "lineageTag": "2556bc57-2149-56f6-9b97-89bfccd3c7ab",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "sourceColumn": "Product ID",
+            "lineageTag": "9f6ec60f-e613-514c-a5ba-6814e5ad1d31",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product Name",
+            "dataType": "string",
+            "sourceColumn": "Product Name",
+            "lineageTag": "e9b58f18-3149-5039-9061-8e343c251c44",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "lineageTag": "8c3a7421-133f-586b-a8c6-b87e93680ef7",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sub-Category",
+            "dataType": "string",
+            "sourceColumn": "Sub-Category",
+            "lineageTag": "80f9c644-8e4b-5c8d-9d77-c6d932f65ee8",
+            "summarizeBy": "none"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Product Hierarchy",
+            "lineageTag": "bbe82b5b-a9a7-562d-b92d-64ba9e6097db",
+            "levels": [
+              {
+                "name": "Category",
+                "ordinal": 0,
+                "column": "Category",
+                "lineageTag": "bebb701b-5688-5280-918e-f84d15da8341"
+              },
+              {
+                "name": "Sub-Category",
+                "ordinal": 1,
+                "column": "Sub-Category",
+                "lineageTag": "28a91c3a-6146-50e3-a9cc-2a5cc13da699"
+              },
+              {
+                "name": "Product Name",
+                "ordinal": 2,
+                "column": "Product Name",
+                "lineageTag": "bbc120f9-f1bd-5d33-b65d-43d014b5eb87"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = stg_Superstore,",
+                "    SelectedColumns = Table.SelectColumns(",
+                "        Source,",
+                "        {\"Product ID\", \"Product Name\", \"Category\", \"Sub-Category\"}",
+                "    ),",
+                "    DistinctProducts = Table.Distinct(SelectedColumns),",
+                "    SortedProducts = Table.Sort(",
+                "        DistinctProducts,",
+                "        {{\"Product ID\", Order.Ascending}, {\"Product Name\", Order.Ascending}}",
+                "    ),",
+                "    AddedSurrogateKey = Table.AddIndexColumn(SortedProducts, \"ProductKey\", 1, 1, Int64.Type),",
+                "    Reordered = Table.ReorderColumns(",
+                "        AddedSurrogateKey,",
+                "        {\"ProductKey\", \"Product ID\", \"Product Name\", \"Category\", \"Sub-Category\"}",
+                "    )",
+                "in",
+                "    Reordered"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "lineageTag": "e326c1b5-a297-559c-b602-5eb4ae8da324",
+        "columns": [
+          {
+            "name": "Customer ID",
+            "dataType": "string",
+            "sourceColumn": "Customer ID",
+            "lineageTag": "86b91f0c-0b76-5f42-9874-16c6500778b1",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "Customer Name",
+            "dataType": "string",
+            "sourceColumn": "Customer Name",
+            "lineageTag": "0cd3dda1-ab1c-5bb9-9d43-5d1dcba7a511",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "lineageTag": "89ef8195-d64d-5bb7-bbb3-b62551a97eb2",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = stg_Superstore,",
+                "    SelectedColumns = Table.SelectColumns(",
+                "        Source,",
+                "        {\"Customer ID\", \"Customer Name\", \"Segment\"}",
+                "    ),",
+                "    DistinctCustomers = Table.Distinct(SelectedColumns, {\"Customer ID\"}),",
+                "    SortedCustomers = Table.Sort(DistinctCustomers, {{\"Customer ID\", Order.Ascending}})",
+                "in",
+                "    SortedCustomers"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimGeography",
+        "lineageTag": "f8125eaf-7512-583c-9335-ac2109871e56",
+        "columns": [
+          {
+            "name": "GeographyKey",
+            "dataType": "int64",
+            "sourceColumn": "GeographyKey",
+            "lineageTag": "1f424caa-4939-5148-aefa-095799385481",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "lineageTag": "3469d2a7-9b6a-5ce7-80eb-d999b7aff91f",
+            "summarizeBy": "none",
+            "dataCategory": "Country"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "lineageTag": "65850e6b-8385-531b-88a4-723024120f9c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "lineageTag": "7063a6ae-7f2b-55d9-afb3-d1f5ef5d972f",
+            "summarizeBy": "none",
+            "dataCategory": "StateOrProvince"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "lineageTag": "de589bc5-5f5e-5311-93da-b69e0c50a653",
+            "summarizeBy": "none",
+            "dataCategory": "City"
+          },
+          {
+            "name": "Postal Code",
+            "dataType": "string",
+            "sourceColumn": "Postal Code",
+            "lineageTag": "c0e58f25-8ccd-553e-b683-e76d4d197649",
+            "summarizeBy": "none",
+            "dataCategory": "PostalCode"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Geography Hierarchy",
+            "lineageTag": "50ba01a7-111d-5de1-a1b4-623f38e731e6",
+            "levels": [
+              {
+                "name": "Country",
+                "ordinal": 0,
+                "column": "Country",
+                "lineageTag": "a1bdc7e4-307e-5946-9520-70682bcb359f"
+              },
+              {
+                "name": "Region",
+                "ordinal": 1,
+                "column": "Region",
+                "lineageTag": "22d947ed-0a73-5dc0-b158-efbc16a684c4"
+              },
+              {
+                "name": "State",
+                "ordinal": 2,
+                "column": "State",
+                "lineageTag": "49885dbc-8e04-5a5d-882b-e9accb5036bd"
+              },
+              {
+                "name": "City",
+                "ordinal": 3,
+                "column": "City",
+                "lineageTag": "a3266001-7da6-59f9-b6c5-a7654004f390"
+              },
+              {
+                "name": "Postal Code",
+                "ordinal": 4,
+                "column": "Postal Code",
+                "lineageTag": "ea49f2c1-32a9-5877-b229-6e07cf7cb09e"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimGeography",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = stg_Superstore,",
+                "    SelectedColumns = Table.SelectColumns(",
+                "        Source,",
+                "        {\"Country\", \"Region\", \"State\", \"City\", \"Postal Code\"}",
+                "    ),",
+                "    DistinctGeo = Table.Distinct(SelectedColumns),",
+                "    SortedGeo = Table.Sort(",
+                "        DistinctGeo,",
+                "        {",
+                "            {\"Region\", Order.Ascending},",
+                "            {\"State\", Order.Ascending},",
+                "            {\"City\", Order.Ascending},",
+                "            {\"Postal Code\", Order.Ascending}",
+                "        }",
+                "    ),",
+                "    AddedSurrogateKey = Table.AddIndexColumn(SortedGeo, \"GeographyKey\", 1, 1, Int64.Type),",
+                "    Reordered = Table.ReorderColumns(",
+                "        AddedSurrogateKey,",
+                "        {\"GeographyKey\", \"Country\", \"Region\", \"State\", \"City\", \"Postal Code\"}",
+                "    )",
+                "in",
+                "    Reordered"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Measures",
+        "lineageTag": "e5f423c0-d093-5f3e-b969-ae2c0bb4b15c",
+        "columns": [
+          {
+            "name": "_Placeholder",
+            "dataType": "string",
+            "sourceColumn": "_Placeholder",
+            "lineageTag": "7e969e02-4e59-565a-b36d-1c51887e082d",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Sales",
+            "expression": [
+              "SUM ( FactSales[Sales] )"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "01. Core KPIs",
+            "lineageTag": "18fe027b-c34d-5bab-baeb-dba25e2aef31",
+            "description": "Total net sales revenue in USD."
+          },
+          {
+            "name": "Total Profit",
+            "expression": [
+              "SUM ( FactSales[Profit] )"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "01. Core KPIs",
+            "lineageTag": "a3528c33-495d-5142-b9f8-0e4082a8a38b",
+            "description": "Total net profit (including negative-profit lines) in USD."
+          },
+          {
+            "name": "Total Quantity",
+            "expression": [
+              "SUM ( FactSales[Quantity] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "01. Core KPIs",
+            "lineageTag": "dfd00dd7-fe8d-5c3f-8341-2b0541a0dc8a",
+            "description": "Total units sold across all order lines."
+          },
+          {
+            "name": "Total Orders",
+            "expression": [
+              "DISTINCTCOUNT ( FactSales[Order ID] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "01. Core KPIs",
+            "lineageTag": "03295a89-b5ee-5bbf-ad26-a0da22cae5dc",
+            "description": "Distinct count of unique orders (FactSales grain is line-item)."
+          },
+          {
+            "name": "Total Customers",
+            "expression": [
+              "DISTINCTCOUNT ( FactSales[Customer ID] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "01. Core KPIs",
+            "lineageTag": "52c7016f-76d0-509d-be4b-eac5af9294f9",
+            "description": "Distinct count of active purchasing customers."
+          },
+          {
+            "name": "Profit Margin",
+            "expression": [
+              "DIVIDE ( [Total Profit], [Total Sales], 0 )"
+            ],
+            "formatString": "0.00%;-0.00%;0.00%",
+            "displayFolder": "01. Core KPIs",
+            "lineageTag": "9d39602f-1cea-535c-ae4e-a955a6907ca1",
+            "description": "Operating profit margin ratio (Total Profit / Total Sales)."
+          },
+          {
+            "name": "Average Order Value",
+            "expression": [
+              "DIVIDE ( [Total Sales], [Total Orders], 0 )"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "01. Core KPIs",
+            "lineageTag": "cee41552-81a2-5800-b61f-9f9063915520",
+            "description": "Average revenue per unique order."
+          },
+          {
+            "name": "Average Discount",
+            "expression": [
+              "AVERAGE ( FactSales[Discount] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "01. Core KPIs",
+            "lineageTag": "9417adfa-44f7-5ae3-93d2-767943efb4d7",
+            "description": "Simple line-item average discount rate."
+          },
+          {
+            "name": "Weighted Average Discount",
+            "expression": [
+              "DIVIDE (",
+              "    SUMX ( FactSales, FactSales[Discount] * FactSales[Sales] ),",
+              "    [Total Sales],",
+              "    0",
+              ")"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "01. Core KPIs",
+            "lineageTag": "9ecc9893-77b0-5c03-b93b-bf918efe8ef4",
+            "description": "Sales-weighted effective discount rate."
+          },
+          {
+            "name": "Sales LY",
+            "expression": [
+              "CALCULATE (",
+              "    [Total Sales],",
+              "    SAMEPERIODLASTYEAR ( DimDate[Date] )",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "02. Time Intelligence",
+            "lineageTag": "f79d7237-ca09-5afb-a348-0e93c88fadb1",
+            "description": "Prior-year sales for the same calendar period."
+          },
+          {
+            "name": "Sales YoY %",
+            "expression": [
+              "VAR CurrentSales = [Total Sales]",
+              "VAR PriorYearSales = [Sales LY]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( PriorYearSales ) && NOT ISBLANK ( CurrentSales ),",
+              "        DIVIDE ( CurrentSales - PriorYearSales, PriorYearSales )",
+              "    )"
+            ],
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "02. Time Intelligence",
+            "lineageTag": "3da74f75-09f8-5cfd-a0d6-34a86de50409",
+            "description": "Year-over-year sales growth percentage."
+          },
+          {
+            "name": "Sales YTD",
+            "expression": [
+              "IF (",
+              "    NOT ISBLANK ( [Total Sales] ),",
+              "    TOTALYTD ( [Total Sales], DimDate[Date] )",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "02. Time Intelligence",
+            "lineageTag": "f264f87a-ac01-5c6a-a381-44194f15990f",
+            "description": "Year-to-date cumulative sales."
+          },
+          {
+            "name": "Previous Month Sales",
+            "expression": [
+              "CALCULATE (",
+              "    [Total Sales],",
+              "    PREVIOUSMONTH ( DimDate[Date] )",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "02. Time Intelligence",
+            "lineageTag": "e24bda7a-f234-54b4-ab18-efa749e25e07",
+            "description": "Prior calendar month sales."
+          },
+          {
+            "name": "Monthly Sales Growth",
+            "expression": [
+              "VAR CurrentMonthSales = [Total Sales]",
+              "VAR PrevMonthSales = [Previous Month Sales]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( PrevMonthSales ) && NOT ISBLANK ( CurrentMonthSales ),",
+              "        DIVIDE ( CurrentMonthSales - PrevMonthSales, PrevMonthSales )",
+              "    )"
+            ],
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "02. Time Intelligence",
+            "lineageTag": "c251372f-8847-5fd5-adfe-dbecbdd87817",
+            "description": "Month-over-month sales growth percentage."
+          },
+          {
+            "name": "Profit LY",
+            "expression": [
+              "CALCULATE (",
+              "    [Total Profit],",
+              "    SAMEPERIODLASTYEAR ( DimDate[Date] )",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "02. Time Intelligence",
+            "lineageTag": "573f1874-210c-5390-a28f-560228151dd1",
+            "description": "Prior-year profit for the same calendar period."
+          },
+          {
+            "name": "Profit YoY %",
+            "expression": [
+              "VAR CurrentProfit = [Total Profit]",
+              "VAR PriorYearProfit = [Profit LY]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( PriorYearProfit ) && NOT ISBLANK ( CurrentProfit ),",
+              "        DIVIDE ( CurrentProfit - PriorYearProfit, ABS ( PriorYearProfit ) )",
+              "    )"
+            ],
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "02. Time Intelligence",
+            "lineageTag": "a1ca452a-82fc-517a-b02c-58f8360810a3",
+            "description": "Year-over-year profit growth percentage."
+          },
+          {
+            "name": "Product Ranking",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( DimProduct[ProductKey] ) || HASONEVALUE ( DimProduct[Product Name] ),",
+              "    RANKX (",
+              "        ALLSELECTED ( DimProduct[ProductKey], DimProduct[Product Name] ),",
+              "        [Total Sales],",
+              "        ,",
+              "        DESC,",
+              "        Dense",
+              "    )",
+              ")"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "5080d845-1f46-53f6-a8d7-04ed46238612",
+            "description": "Dynamic sales rank across selected products."
+          },
+          {
+            "name": "Customer Ranking",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( DimCustomer[Customer ID] ) || HASONEVALUE ( DimCustomer[Customer Name] ),",
+              "    RANKX (",
+              "        ALLSELECTED ( DimCustomer[Customer ID], DimCustomer[Customer Name] ),",
+              "        [Total Sales],",
+              "        ,",
+              "        DESC,",
+              "        Dense",
+              "    )",
+              ")"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "e218cb09-1d95-533d-8d9a-94db9e7263e4",
+            "description": "Dynamic sales rank across selected customers."
+          },
+          {
+            "name": "Sales by Category",
+            "expression": [
+              "CALCULATE (",
+              "    [Total Sales],",
+              "    KEEPFILTERS ( VALUES ( DimProduct[Category] ) )",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "754d8bdb-1638-5af2-b0af-3219588e9ee9",
+            "description": "Sales scoped to product category context."
+          },
+          {
+            "name": "Category Sales Share %",
+            "expression": [
+              "DIVIDE (",
+              "    [Total Sales],",
+              "    CALCULATE ( [Total Sales], ALLSELECTED ( DimProduct[Category] ) ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "ba930ccc-d349-593b-835c-8991bde5b637",
+            "description": "Share of total sales within selected categories."
+          },
+          {
+            "name": "Profit by Category",
+            "expression": [
+              "CALCULATE (",
+              "    [Total Profit],",
+              "    KEEPFILTERS ( VALUES ( DimProduct[Category] ) )",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "1dfcb9e9-0e98-59a0-a17a-e1a30abeb0b6",
+            "description": "Profit scoped to product category context."
+          },
+          {
+            "name": "Sales by Segment",
+            "expression": [
+              "CALCULATE (",
+              "    [Total Sales],",
+              "    KEEPFILTERS ( VALUES ( DimCustomer[Segment] ) )",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "c2fd86d9-6713-5542-b151-da4f85dc8b66",
+            "description": "Sales scoped to customer segment context."
+          },
+          {
+            "name": "Segment Sales Share %",
+            "expression": [
+              "DIVIDE (",
+              "    [Total Sales],",
+              "    CALCULATE ( [Total Sales], ALLSELECTED ( DimCustomer[Segment] ) ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "03. Product & Customer Analysis",
+            "lineageTag": "4ff0b751-1e05-5f93-9077-d3f4251bdcd8",
+            "description": "Share of total sales within selected segments."
+          },
+          {
+            "name": "Loss-Making Lines",
+            "expression": [
+              "CALCULATE (",
+              "    COUNTROWS ( FactSales ),",
+              "    FactSales[Profit] < 0",
+              ")"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "04. Profitability & Risk Diagnostics",
+            "lineageTag": "04f1c740-5376-554b-b22b-d3e5961c146f",
+            "description": "Count of order line items generating negative profit."
+          },
+          {
+            "name": "Loss-Making Lines %",
+            "expression": [
+              "DIVIDE (",
+              "    [Loss-Making Lines],",
+              "    COUNTROWS ( FactSales ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "04. Profitability & Risk Diagnostics",
+            "lineageTag": "ae8443c2-3d19-5517-92b0-cea6f4e456f9",
+            "description": "Percentage of order lines generating losses."
+          },
+          {
+            "name": "Total Loss Amount",
+            "expression": [
+              "CALCULATE (",
+              "    [Total Profit],",
+              "    FactSales[Profit] < 0",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "04. Profitability & Risk Diagnostics",
+            "lineageTag": "a7960712-346b-5f74-98ff-5febee93b876",
+            "description": "Cumulative dollar losses on unprofitable lines."
+          },
+          {
+            "name": "High Discount Sales (>20%)",
+            "expression": [
+              "CALCULATE (",
+              "    [Total Sales],",
+              "    FactSales[Discount] > 0.20",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "04. Profitability & Risk Diagnostics",
+            "lineageTag": "3e737f28-a2fe-56f8-b4de-88e24e49b615",
+            "description": "Revenue on lines discounted above 20%."
+          },
+          {
+            "name": "High Discount Profit (>20%)",
+            "expression": [
+              "CALCULATE (",
+              "    [Total Profit],",
+              "    FactSales[Discount] > 0.20",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "04. Profitability & Risk Diagnostics",
+            "lineageTag": "37ff729a-ba42-5534-b000-6cdfe78b7a6b",
+            "description": "Net profit/loss on lines discounted above 20%."
+          },
+          {
+            "name": "Profitability Status Color",
+            "expression": [
+              "SWITCH (",
+              "    TRUE (),",
+              "    [Profit Margin] < 0, \"#C0392B\",",
+              "    [Profit Margin] < 0.10, \"#D97706\",",
+              "    \"#1E8449\"",
+              ")"
+            ],
+            "formatString": "",
+            "displayFolder": "04. Profitability & Risk Diagnostics",
+            "lineageTag": "921ab7ea-7503-5304-bfb2-de5d61eb3999",
+            "description": "Hex color code for conditional formatting."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"_Placeholder\"}, {{null}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "780849ce-a14e-57a1-a34c-c23429631933",
+        "fromTable": "FactSales",
+        "fromColumn": "Order Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "90c2be3a-f11a-5833-9e9a-978fb8182cce",
+        "fromTable": "FactSales",
+        "fromColumn": "Ship Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": false
+      },
+      {
+        "name": "79a2b44d-20b1-50ed-b3aa-23a2cc2556e1",
+        "fromTable": "FactSales",
+        "fromColumn": "ProductKey",
+        "toTable": "DimProduct",
+        "toColumn": "ProductKey",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "c463fccc-113f-5062-bc5c-5c05365a56c9",
+        "fromTable": "FactSales",
+        "fromColumn": "Customer ID",
+        "toTable": "DimCustomer",
+        "toColumn": "Customer ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "d66d700a-01cb-5e50-b65b-d5e2eb75cbd3",
+        "fromTable": "FactSales",
+        "fromColumn": "GeographyKey",
+        "toTable": "DimGeography",
+        "toColumn": "GeographyKey",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ]
+  }
+}
