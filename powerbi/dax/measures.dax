@@ -1,7 +1,7 @@
 // =============================================================================
 // RETAIL SALES PERFORMANCE ANALYSIS — DAX MEASURES LIBRARY
-// Table Container: Measures (Create via Home -> Enter Data -> Name: "Measures",
-// delete placeholder Column1 after adding the first measure)
+// Table Container: _Measures ("Measures" is a reserved keyword in Power BI /
+// Analysis Services; "_Measures" avoids conflict and pins the table at the top)
 // =============================================================================
 
 // -----------------------------------------------------------------------------

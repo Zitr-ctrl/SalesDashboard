@@ -2,7 +2,7 @@
 
 ## 1. Arquitectura General
 
-El modelo semántico de Power BI implementa una arquitectura **Star Schema** centrada en la tabla de hechos `FactSales`, rodeada por cuatro dimensiones conformadas (`DimDate`, `DimProduct`, `DimCustomer`, `DimGeography`) y una tabla independiente `Measures` para organizar todas las medidas DAX.
+El modelo semántico de Power BI implementa una arquitectura **Star Schema** centrada en la tabla de hechos `FactSales`, rodeada por cuatro dimensiones conformadas (`DimDate`, `DimProduct`, `DimCustomer`, `DimGeography`) y una tabla independiente `_Measures` (se utiliza prefijo `_` porque `Measures` es palabra reservada en Analysis Services) para organizar todas las medidas DAX.
 
 ```mermaid
 erDiagram

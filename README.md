@@ -49,7 +49,7 @@ Diccionario completo de columnas: [documentation/data_dictionary.md](documentati
 
 - **Power BI Desktop:** Modelado dimensional, medidas DAX, reportes interactivos y Drillthrough.
 - **Power Query (M):** Pipeline ETL parametrizado de Staging a Star Schema (`powerbi/power_query/*.m`).
-- **DAX:** Tabla dedicada `Measures` con 25 medidas validadas (`powerbi/dax/measures.dax`).
+- **DAX:** Tabla dedicada `_Measures` con 29 medidas validadas (`powerbi/dax/measures.dax`).
 - **Tema JSON Corporativo:** Identidad visual uniforme (`powerbi/theme/retail_corporate_theme.json`).
 - **Python (`pandas`, `numpy`):** Validación independiente del ETL y conciliación de KPIs (`scripts/etl_and_validate.py`).
 - **Git y Markdown:** Control de versiones y documentación técnica.
@@ -93,7 +93,7 @@ Documentación detallada del modelo: [documentation/data_model.md](documentation
 
 ## KPI Desarrollados y Medidas DAX
 
-Las 25 medidas residen en una tabla dedicada `Measures` agrupada en cuatro carpetas (`01. Core KPIs`, `02. Time Intelligence`, `03. Product & Customer Analysis`, `04. Profitability & Risk Diagnostics`) y fueron validadas independientemente en Python:
+Las 29 medidas residen en una tabla dedicada `_Measures` agrupada en cuatro carpetas (`01. Core KPIs`, `02. Time Intelligence`, `03. Product & Customer Analysis`, `04. Profitability & Risk Diagnostics`) y fueron validadas independientemente en Python:
 
 | Medida KPI | Valor Validado (2014–2017) | Notas |
 |---|---:|---|

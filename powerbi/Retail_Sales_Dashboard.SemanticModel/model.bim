@@ -12,7 +12,7 @@
     "annotations": [
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"pDataFilePath\", \"stg_Superstore\", \"DimDate\", \"DimProduct\", \"DimCustomer\", \"DimGeography\", \"FactSales\", \"Measures\"]"
+        "value": "[\"pDataFilePath\", \"stg_Superstore\", \"DimDate\", \"DimProduct\", \"DimCustomer\", \"DimGeography\", \"FactSales\", \"_Measures\"]"
       },
       {
         "name": "__PBI_TimeIntelligenceEnabled",
@@ -718,8 +718,8 @@
         ]
       },
       {
-        "name": "Measures",
-        "lineageTag": "e5f423c0-d093-5f3e-b969-ae2c0bb4b15c",
+        "name": "_Measures",
+        "lineageTag": "5aa5b3a2-64f9-5462-a5dc-dbdfce30ac96",
         "columns": [
           {
             "name": "_Placeholder",
@@ -1114,7 +1114,7 @@
         ],
         "partitions": [
           {
-            "name": "Measures",
+            "name": "_Measures",
             "mode": "import",
             "source": {
               "type": "m",

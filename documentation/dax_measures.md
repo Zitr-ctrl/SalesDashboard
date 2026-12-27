@@ -1,6 +1,6 @@
 # Documentación y Validación de Medidas DAX
 
-Todas las medidas se centralizan en una tabla independiente llamada **`Measures`** (sin columnas de datos) y se agrupan en cuatro carpetas de visualización (*Display Folders*) para facilitar su mantenimiento. El código completo listo para copiar se encuentra en [measures.dax](../powerbi/dax/measures.dax).
+Todas las medidas se centralizan en una tabla independiente llamada **`_Measures`** (se usa el prefijo `_` porque `Measures` es una palabra reservada del motor Analysis Services / Power BI, y además la posiciona al inicio del panel de datos) y se agrupan en cuatro carpetas de visualización (*Display Folders*) para facilitar su mantenimiento. El código completo listo para copiar se encuentra en [measures.dax](../powerbi/dax/measures.dax).
 
 ---
 

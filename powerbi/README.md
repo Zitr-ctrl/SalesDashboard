@@ -7,7 +7,7 @@
 1. Haz doble clic en **`powerbi/Retail_Sales_Dashboard.pbip`** (o ábrelo desde **Power BI Desktop → Archivo → Abrir informe**).
 2. Si moviste la carpeta o clonaste el repositorio en otra PC, ve a **Inicio → Transformar datos → Editar parámetros** y actualiza **`pDataFilePath`** con la ruta local a `data/raw/Sample - Superstore.csv`.
 3. Haz clic en **Actualizar (Refresh)** para cargar los `9,993` registros validados.
-4. Verifica que el tema corporativo, las 5 pestañas (`Executive Overview`, `Product Performance`, `Customer & Regional Analysis`, `Customer Detail`, `Regional Detail`) y la tabla `Measures` (29 medidas en 4 carpetas) estén activos.
+4. Verifica que el tema corporativo, las 5 pestañas (`Executive Overview`, `Product Performance`, `Customer & Regional Analysis`, `Customer Detail`, `Regional Detail`) y la tabla `_Measures` (29 medidas en 4 carpetas; se usa `_Measures` porque `Measures` es palabra reservada en Power BI) estén activos.
 5. Coloca las visualizaciones en cada pestaña siguiendo `powerbi/dashboard_design_spec.md` y guarda una copia compilada mediante **Archivo → Guardar como → `Retail_Sales_Dashboard.pbix`**.
 
 ---
@@ -73,10 +73,10 @@ Si prefieres importar los scripts uno por uno, todos los activos fuente están d
 4. Asigna **Categorías de datos** en `DimGeography` (`Country/Region`, `State or Province`, `City`, `Postal Code`).
 5. Oculta las claves técnicas y foráneas en `FactSales` (`Row ID`, `ProductKey`, `Customer ID`, `GeographyKey`, `Order Date`, `Ship Date`) y las columnas auxiliares de orden en `DimDate`.
 
-### Paso 4: Crear la Tabla `Measures` y Cargar Medidas DAX
-1. **Inicio → Especificar datos** → nombra la tabla `Measures` → clic en **Cargar**.
-2. Crea cada medida definida en `powerbi/dax/measures.dax` dentro de `Measures`, asignando sus carpetas de visualización (`01. Core KPIs`, `02. Time Intelligence`, `03. Product & Customer Analysis`, `04. Profitability & Risk Diagnostics`) y formatos numéricos.
-3. Elimina la columna vacía `Column1` de `Measures` (el icono de la tabla cambiará automáticamente a calculadora).
+### Paso 4: Crear la Tabla `_Measures` y Cargar Medidas DAX
+1. **Inicio → Especificar datos** → nombra la tabla `_Measures` *(nota: `Measures` es palabra reservada del motor tabular)* → clic en **Cargar**.
+2. Crea cada medida definida en `powerbi/dax/measures.dax` dentro de `_Measures`, asignando sus carpetas de visualización (`01. Core KPIs`, `02. Time Intelligence`, `03. Product & Customer Analysis`, `04. Profitability & Risk Diagnostics`) y formatos numéricos.
+3. Elimina la columna vacía `Column1` de `_Measures` (el icono de la tabla cambiará automáticamente a calculadora).
 4. Valida las tarjetas KPI contra los benchmarks de `documentation/dax_measures.md`:
    - `Total Sales` = `$2,296,919.49` | `Total Profit` = `$286,409.08` | `Profit Margin` = `12.47%` | `Total Orders` = `5,009` | `Total Customers` = `793`.
 

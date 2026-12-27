@@ -286,7 +286,7 @@ model_bim = {
                 "name": "PBI_QueryOrder",
                 "value": json.dumps([
                     "pDataFilePath", "stg_Superstore", "DimDate", "DimProduct",
-                    "DimCustomer", "DimGeography", "FactSales", "Measures",
+                    "DimCustomer", "DimGeography", "FactSales", "_Measures",
                 ]),
             },
             {"name": "__PBI_TimeIntelligenceEnabled", "value": "0"},
@@ -446,15 +446,15 @@ model_bim = {
                 ],
             },
             {
-                "name": "Measures",
-                "lineageTag": det_uuid("table/Measures"),
+                "name": "_Measures",
+                "lineageTag": det_uuid("table/_Measures"),
                 "columns": [
                     col("_Placeholder", "string", hidden=True),
                 ],
                 "measures": measures_list,
                 "partitions": [
                     {
-                        "name": "Measures",
+                        "name": "_Measures",
                         "mode": "import",
                         "source": {
                             "type": "m",
