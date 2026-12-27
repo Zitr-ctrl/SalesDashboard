@@ -1,0 +1,20 @@
+# Raw and processed data files (reproducible locally via Kaggle + ETL script)
+data/raw/
+data/processed/
+*.csv
+*.xlsx
+*.zip
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+.vscode/

@@ -1,0 +1,231 @@
+// =============================================================================
+// RETAIL SALES PERFORMANCE ANALYSIS — DAX MEASURES LIBRARY
+// Table Container: Measures (Create via Home -> Enter Data -> Name: "Measures",
+// delete placeholder Column1 after adding the first measure)
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// DISPLAY FOLDER: 01. Core KPIs
+// -----------------------------------------------------------------------------
+
+Total Sales =
+SUM ( FactSales[Sales] )
+// Format: $#,##0;($#,##0);$0 | Precision: 2 decimals in detail tables
+
+Total Profit =
+SUM ( FactSales[Profit] )
+// Format: $#,##0;($#,##0);$0
+
+Total Quantity =
+SUM ( FactSales[Quantity] )
+// Format: #,##0
+
+Total Orders =
+DISTINCTCOUNT ( FactSales[Order ID] )
+// Format: #,##0 | Note: FactSales grain is line-item, so DISTINCTCOUNT is mandatory
+
+Total Customers =
+DISTINCTCOUNT ( FactSales[Customer ID] )
+// Format: #,##0
+
+Profit Margin =
+DIVIDE ( [Total Profit], [Total Sales], 0 )
+// Format: 0.0% (or 0.00% in executive tables)
+
+Average Order Value =
+DIVIDE ( [Total Sales], [Total Orders], 0 )
+// Format: $#,##0.00
+
+Average Discount =
+AVERAGE ( FactSales[Discount] )
+// Format: 0.0% | Simple line-level average discount
+
+Weighted Average Discount =
+DIVIDE (
+    SUMX ( FactSales, FactSales[Discount] * FactSales[Sales] ),
+    [Total Sales],
+    0
+)
+// Format: 0.0% | Revenue-weighted effective discount rate
+
+
+// -----------------------------------------------------------------------------
+// DISPLAY FOLDER: 02. Time Intelligence
+// Prerequisite: DimDate marked as Date Table on DimDate[Date]
+// -----------------------------------------------------------------------------
+
+Sales LY =
+CALCULATE (
+    [Total Sales],
+    SAMEPERIODLASTYEAR ( DimDate[Date] )
+)
+// Format: $#,##0
+
+Sales YoY % =
+VAR CurrentSales = [Total Sales]
+VAR PriorYearSales = [Sales LY]
+RETURN
+    IF (
+        NOT ISBLANK ( PriorYearSales ) && NOT ISBLANK ( CurrentSales ),
+        DIVIDE ( CurrentSales - PriorYearSales, PriorYearSales )
+    )
+// Format: +0.0%;-0.0%;0.0%
+
+Sales YTD =
+IF (
+    NOT ISBLANK ( [Total Sales] ),
+    TOTALYTD ( [Total Sales], DimDate[Date] )
+)
+// Format: $#,##0 | Guarded with NOT ISBLANK to avoid projecting into empty 2018 dates
+
+Previous Month Sales =
+CALCULATE (
+    [Total Sales],
+    PREVIOUSMONTH ( DimDate[Date] )
+)
+// Format: $#,##0
+
+Monthly Sales Growth =
+VAR CurrentMonthSales = [Total Sales]
+VAR PrevMonthSales = [Previous Month Sales]
+RETURN
+    IF (
+        NOT ISBLANK ( PrevMonthSales ) && NOT ISBLANK ( CurrentMonthSales ),
+        DIVIDE ( CurrentMonthSales - PrevMonthSales, PrevMonthSales )
+    )
+// Format: +0.0%;-0.0%;0.0%
+
+Profit LY =
+CALCULATE (
+    [Total Profit],
+    SAMEPERIODLASTYEAR ( DimDate[Date] )
+)
+// Format: $#,##0
+
+Profit YoY % =
+VAR CurrentProfit = [Total Profit]
+VAR PriorYearProfit = [Profit LY]
+RETURN
+    IF (
+        NOT ISBLANK ( PriorYearProfit ) && NOT ISBLANK ( CurrentProfit ),
+        DIVIDE ( CurrentProfit - PriorYearProfit, ABS ( PriorYearProfit ) )
+    )
+// Format: +0.0%;-0.0%;0.0%
+
+
+// -----------------------------------------------------------------------------
+// DISPLAY FOLDER: 03. Product & Customer Analysis
+// -----------------------------------------------------------------------------
+
+Product Ranking =
+IF (
+    HASONEVALUE ( DimProduct[ProductKey] ) || HASONEVALUE ( DimProduct[Product Name] ),
+    RANKX (
+        ALLSELECTED ( DimProduct[ProductKey], DimProduct[Product Name] ),
+        [Total Sales],
+        ,
+        DESC,
+        Dense
+    )
+)
+// Format: #,##0 | Ranks products dynamically within active slicer selections
+
+Customer Ranking =
+IF (
+    HASONEVALUE ( DimCustomer[Customer ID] ) || HASONEVALUE ( DimCustomer[Customer Name] ),
+    RANKX (
+        ALLSELECTED ( DimCustomer[Customer ID], DimCustomer[Customer Name] ),
+        [Total Sales],
+        ,
+        DESC,
+        Dense
+    )
+)
+// Format: #,##0 | Ranks customers dynamically within active slicer selections
+
+Sales by Category =
+CALCULATE (
+    [Total Sales],
+    KEEPFILTERS ( VALUES ( DimProduct[Category] ) )
+)
+// Format: $#,##0 | Evaluates Total Sales respecting active Category context (and can be paired with Category Share %)
+
+Category Sales Share % =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], ALLSELECTED ( DimProduct[Category] ) ),
+    0
+)
+// Format: 0.0%
+
+Profit by Category =
+CALCULATE (
+    [Total Profit],
+    KEEPFILTERS ( VALUES ( DimProduct[Category] ) )
+)
+// Format: $#,##0
+
+Sales by Segment =
+CALCULATE (
+    [Total Sales],
+    KEEPFILTERS ( VALUES ( DimCustomer[Segment] ) )
+)
+// Format: $#,##0
+
+Segment Sales Share % =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], ALLSELECTED ( DimCustomer[Segment] ) ),
+    0
+)
+// Format: 0.0%
+
+
+// -----------------------------------------------------------------------------
+// DISPLAY FOLDER: 04. Profitability & Risk Diagnostics
+// -----------------------------------------------------------------------------
+
+Loss-Making Lines =
+CALCULATE (
+    COUNTROWS ( FactSales ),
+    FactSales[Profit] < 0
+)
+// Format: #,##0
+
+Loss-Making Lines % =
+DIVIDE (
+    [Loss-Making Lines],
+    COUNTROWS ( FactSales ),
+    0
+)
+// Format: 0.0%
+
+Total Loss Amount =
+CALCULATE (
+    [Total Profit],
+    FactSales[Profit] < 0
+)
+// Format: $#,##0;($#,##0);$0 | Cumulative dollar loss across all negative-profit lines
+
+High Discount Sales (>20%) =
+CALCULATE (
+    [Total Sales],
+    FactSales[Discount] > 0.20
+)
+// Format: $#,##0
+
+High Discount Profit (>20%) =
+CALCULATE (
+    [Total Profit],
+    FactSales[Discount] > 0.20
+)
+// Format: $#,##0;($#,##0);$0
+
+Profitability Status Color =
+SWITCH (
+    TRUE (),
+    [Profit Margin] < 0, "#C0392B",        // Corporate Crimson (Loss)
+    [Profit Margin] < 0.10, "#D97706",     // Amber (Low Margin <10%)
+    "#1E8449"                              // Emerald (Healthy >=10%)
+)
+// Use in Conditional Formatting -> Field value for data bars / font colors
